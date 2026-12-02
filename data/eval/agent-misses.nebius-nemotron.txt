@@ -1,3 +1,3 @@
 [hard] hard-04-sintra-town: first chip "Lisbon city" want "Cascais & Guincho coast"
-[hard] hard-08-remove-need: action answer (model answer, guards -) want search — "NH Lisboa Campo Grande is quiet."
-[hard] hard-09-drop-budget: budget got 9999 want null
+[hard] hard-08-remove-need: action answer (model answer, guards -) want search — "Both Jupiter Lisboa Hotel and NH Lisboa Campo Grande offer quiet rooms."
+[hard] hard-09-drop-budget: budget got 500 want null

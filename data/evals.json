@@ -175,7 +175,7 @@
     {
       "name": "nebius-nemotron",
       "model": "nvidia/nemotron-3-super-120b-a12b",
-      "run_at": "2026-12-02T12:34:17.679Z",
+      "run_at": "2026-12-02T12:46:54.713Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -236,7 +236,7 @@
         "answer_honesty_pct": 100,
         "case_pass_pct": 91.7,
         "hard_case_pass_pct": 81.3,
-        "p50_latency_ms": 2434
+        "p50_latency_ms": 2694.5
       }
     }
   ],
