@@ -1,5 +1,3 @@
-[hard] hard-02-weekend-after-next: action ask (model ask, guards -) want search — "Got it—Cascais for 2 nights. Which weekend would you like?"
-[hard] hard-02-weekend-after-next: checkin got null want "2026-12-18"
 [hard] hard-04-sintra-town: first chip "Lisbon city" want "Cascais & Guincho coast"
-[hard] hard-09-drop-budget: budget got 500 want null
-act-01-spain: needs_include got [] want ["scenic_run","trail_loop"]
+[hard] hard-08-remove-need: action answer (model answer, guards -) want search — "NH Lisboa Campo Grande is quiet."
+[hard] hard-09-drop-budget: budget got 9999 want null

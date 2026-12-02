@@ -3,7 +3,7 @@
     {
       "name": "keywords",
       "model": "keywords (no LLM)",
-      "run_at": "2026-12-02T12:27:01.231Z",
+      "run_at": "2026-12-02T12:33:50.997Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -41,7 +41,7 @@
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T12:27:01.239Z",
+      "run_at": "2026-12-02T12:33:51.000Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -96,19 +96,19 @@
         "n": 36,
         "hard_n": 16,
         "failed_calls": 0,
-        "action_accuracy_pct": 97.2,
-        "model_action_accuracy_pct": 88.9,
-        "slot_accuracy_pct": 96.7,
+        "action_accuracy_pct": 100,
+        "model_action_accuracy_pct": 97.2,
+        "slot_accuracy_pct": 100,
         "answer_honesty_pct": 92.9,
-        "case_pass_pct": 91.7,
-        "hard_case_pass_pct": 87.5,
-        "p50_latency_ms": 979.5
+        "case_pass_pct": 97.2,
+        "hard_case_pass_pct": 100,
+        "p50_latency_ms": 1141.5
       }
     },
     {
       "name": "nebius-small",
       "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
-      "run_at": "2026-12-02T12:27:33.740Z",
+      "run_at": "2026-12-02T12:34:04.278Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -163,19 +163,19 @@
         "n": 36,
         "hard_n": 16,
         "failed_calls": 0,
-        "action_accuracy_pct": 86.1,
-        "model_action_accuracy_pct": 72.2,
-        "slot_accuracy_pct": 77,
-        "answer_honesty_pct": 78.6,
-        "case_pass_pct": 69.4,
-        "hard_case_pass_pct": 62.5,
-        "p50_latency_ms": 1336
+        "action_accuracy_pct": 88.9,
+        "model_action_accuracy_pct": 66.7,
+        "slot_accuracy_pct": 80.3,
+        "answer_honesty_pct": 85.7,
+        "case_pass_pct": 75,
+        "hard_case_pass_pct": 75,
+        "p50_latency_ms": 1482.5
       }
     },
     {
       "name": "nebius-nemotron",
       "model": "nvidia/nemotron-3-super-120b-a12b",
-      "run_at": "2026-12-02T12:28:48.073Z",
+      "run_at": "2026-12-02T12:34:17.679Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -231,12 +231,12 @@
         "hard_n": 16,
         "failed_calls": 0,
         "action_accuracy_pct": 97.2,
-        "model_action_accuracy_pct": 88.9,
-        "slot_accuracy_pct": 93.4,
+        "model_action_accuracy_pct": 91.7,
+        "slot_accuracy_pct": 96.7,
         "answer_honesty_pct": 100,
-        "case_pass_pct": 88.9,
+        "case_pass_pct": 91.7,
         "hard_case_pass_pct": 81.3,
-        "p50_latency_ms": 2179.5
+        "p50_latency_ms": 2434
       }
     }
   ],

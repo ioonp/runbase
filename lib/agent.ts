@@ -109,6 +109,7 @@ Rules:
 - reply: max 25 words, friendly, plain text. No hotel facts unless taken from SHOWN HOTELS.
 - stateUpdate: only fields that change. area = an area id. checkin = YYYY-MM-DD. nights, adults, budget (EUR per night) = numbers.
   needs = the FULL updated list of keys the user wants, from: ${NEED_KEYS.map((k) => `${k} (${NEED_HINTS[k]})`).join("; ")}.
+  Record needs as soon as the user mentions them — on EVERY action, including "ask" (e.g. "beautiful places for running plus some trail runs" → ["scenic_run", "trail_loop"]).
 Return JSON only: {"action": "...", "reply": "...", "quickReplies": [...], "stateUpdate": {...}}`;
 }
 
