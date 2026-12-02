@@ -1,6 +1,6 @@
-// Hotel text → running-relevant attributes with verbatim quotes. enrichHotel(hotel, model) is reusable by the evals.
+// Hotel text → running-relevant attributes with verbatim quotes. enrichHotel(hotel, model?) is reusable by the evals.
 import { z } from "zod";
-import { jsonCall, InvalidJSONError } from "./llm";
+import { complete, InvalidJSONError } from "./llm";
 
 export const ATTRS = [
   "early_breakfast",
@@ -25,11 +25,14 @@ const HINTS: Record<AttrKey, string> = {
   partner_friendly: "good for a non-running companion: beach, sights, spa, restaurants or shopping nearby",
 };
 
-const AttrSchema = z.object({ value: z.enum(["yes", "no", "unknown"]), quote: z.string().nullable() });
+const AttrSchema = z.object({
+  value: z.enum(["yes", "no", "unknown"]).catch("unknown"),
+  quote: z.string().nullable().catch(null),
+});
 export const ProfileSchema = z.object(
   Object.fromEntries(ATTRS.map((k) => [k, AttrSchema])) as Record<AttrKey, typeof AttrSchema>,
 );
-export type Attr = z.infer<typeof AttrSchema>;
+export type Attr = { value: "yes" | "no" | "unknown"; quote: string | null };
 export type Profile = { id: string; name: string } & Record<AttrKey, Attr>;
 
 export type HotelText = {
@@ -73,16 +76,26 @@ export type EnrichResult = {
  * the value set to "unknown". Network/API errors throw (caller may retry); invalid JSON does not
  * throw — it yields an all-unknown profile with validJson=false so evals can count it.
  */
-export async function enrichHotel(h: HotelText, model: string): Promise<EnrichResult> {
+export async function enrichHotel(h: HotelText, model?: string): Promise<EnrichResult> {
   const src = sourceText(h);
   const srcCanon = canon(src);
   let raw: Partial<Record<AttrKey, Attr>> = {};
   let validJson = true;
-  let tokIn = 0, tokOut = 0, ms = 0;
+  let tokIn = 0, tokOut = 0, ms = 0, usedModel = model ?? "";
   try {
-    const r = await jsonCall({ model, system: ENRICH_SYSTEM, user: src, schema: ProfileSchema });
-    raw = r.data;
-    ({ tokIn, tokOut, ms } = r);
+    const r = await complete({
+      job: "enrich",
+      json: true,
+      model,
+      messages: [
+        { role: "system", content: ENRICH_SYSTEM },
+        { role: "user", content: src },
+      ],
+    });
+    const parsed = ProfileSchema.safeParse(JSON.parse(r.text));
+    if (parsed.success) raw = parsed.data;
+    else validJson = false;
+    ({ inputTokens: tokIn, outputTokens: tokOut, latencyMs: ms, model: usedModel } = r);
   } catch (e) {
     if (!(e instanceof InvalidJSONError)) throw e;
     validJson = false;
@@ -105,5 +118,5 @@ export async function enrichHotel(h: HotelText, model: string): Promise<EnrichRe
     if (value !== "unknown" && !quote) value = "unknown";
     attrs[k] = { value, quote };
   }
-  return { profile: { id: h.id, name: h.name, ...attrs }, model, validJson, quotesGiven, quotesFailed, tokIn, tokOut, ms };
+  return { profile: { id: h.id, name: h.name, ...attrs }, model: usedModel, validJson, quotesGiven, quotesFailed, tokIn, tokOut, ms };
 }

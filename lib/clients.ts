@@ -1,11 +1,4 @@
-import OpenAI from "openai";
-
-export const NEBIUS_BASE_URL = "https://api.tokenfactory.nebius.com/v1/";
 export const LITEAPI_BASE_URL = "https://api.liteapi.travel/v3.0";
-
-export function nebius() {
-  return new OpenAI({ baseURL: NEBIUS_BASE_URL, apiKey: process.env.NEBIUS_API_KEY });
-}
 
 export async function lite<T = any>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(LITEAPI_BASE_URL + path, {

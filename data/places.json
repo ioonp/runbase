@@ -1,0 +1,17 @@
+{
+  "_note": "curated demo data — VERIFY. The EDP Lisbon Half Marathon starts at the 25 de Abril bridge toll plaza on the Almada side; runners reach it by Fertagus train to Pragal. 'Near start' = within 1.5 km of a Lisbon Fertagus station with a direct train to the start. Coordinates are approximate.",
+  "race_starts": [
+    {
+      "id": "lisbon-half",
+      "name": "EDP Lisbon Half Marathon start (25 de Abril bridge toll plaza)",
+      "lat": 38.6735,
+      "lng": -9.172,
+      "access_points": [
+        { "name": "Campolide (Fertagus)", "lat": 38.7327, "lng": -9.1677 },
+        { "name": "Sete Rios (Fertagus)", "lat": 38.7404, "lng": -9.1667 },
+        { "name": "Entrecampos (Fertagus)", "lat": 38.7442, "lng": -9.1488 },
+        { "name": "Roma-Areeiro (Fertagus)", "lat": 38.746, "lng": -9.135 }
+      ]
+    }
+  ]
+}

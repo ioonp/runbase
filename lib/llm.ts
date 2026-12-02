@@ -1,63 +1,127 @@
-// One JSON-returning LLM call. The provider is picked from the model ID:
-// claude-* → Anthropic (official SDK), anything else → Nebius Token Factory (OpenAI-compatible).
+// The only place that talks to an LLM provider. Everything else calls complete().
 import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import type { z } from "zod";
-import { nebius } from "./clients";
-import { providerFor, PRICES } from "./config";
+import OpenAI from "openai";
+import { llmProvider, modelFor, providerForModel, PRICES, type Job, type Provider } from "./config";
 
-export type LLMResult<T> = { data: T; model: string; tokIn: number; tokOut: number; ms: number };
+export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-/** The model answered, but not with JSON matching the schema. Counted separately in evals. */
+export type Completion = {
+  text: string;
+  latencyMs: number;
+  inputTokens: number;
+  outputTokens: number;
+  model: string;
+  provider: Provider;
+};
+
+/** JSON job whose output still didn't parse after one retry. */
 export class InvalidJSONError extends Error {}
 
-let anthropicClient: Anthropic | null = null;
+const NEBIUS_BASE_URL = "https://api.tokenfactory.nebius.com/v1/";
+const JSON_ONLY = "Respond with a single JSON object only. No prose, no code fences.";
 
-export async function jsonCall<T>(opts: {
-  model: string;
-  system: string;
-  user: string;
-  schema: z.ZodType<T>;
-}): Promise<LLMResult<T>> {
-  const m = opts.model;
-  const t0 = Date.now();
+let anthropic: Anthropic | null = null;
+let nebius: OpenAI | null = null;
 
-  if (providerFor(m) === "anthropic") {
-    anthropicClient ??= new Anthropic();
-    const res = await anthropicClient.messages.parse({
-      model: m,
-      max_tokens: 16000,
-      system: opts.system,
-      messages: [{ role: "user", content: opts.user }],
-      output_config: { effort: "low", format: zodOutputFormat(opts.schema) },
-    });
-    if (res.stop_reason === "refusal") throw new Error(`refusal: ${res.stop_details?.category ?? "unknown"}`);
-    if (!res.parsed_output) throw new InvalidJSONError(`no parsed output (stop_reason=${res.stop_reason})`);
-    return { data: res.parsed_output, model: m, tokIn: res.usage.input_tokens, tokOut: res.usage.output_tokens, ms: Date.now() - t0 };
-  }
-
-  const res = await nebius().chat.completions.create({
-    model: m,
-    messages: [
-      { role: "system", content: opts.system },
-      { role: "user", content: opts.user },
-    ],
-    response_format: { type: "json_object" },
-    temperature: 0,
-    max_tokens: 4000,
-    ...(m.includes("gpt-oss") ? { reasoning_effort: "low" as const } : {}),
-  });
-  const content = res.choices[0].message.content ?? "";
-  let data: T;
-  try {
-    data = opts.schema.parse(JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1)));
-  } catch (e) {
-    throw new InvalidJSONError(`invalid JSON from ${m}: ${(e as Error).message.slice(0, 200)}`);
-  }
-  return { data, model: m, tokIn: res.usage?.prompt_tokens ?? 0, tokOut: res.usage?.completion_tokens ?? 0, ms: Date.now() - t0 };
+/** Strips code fences / surrounding prose and returns the first {...} block. */
+export function extractJSON(text: string): string {
+  const unfenced = text.replace(/```(?:json)?/gi, "");
+  const start = unfenced.indexOf("{");
+  const end = unfenced.lastIndexOf("}");
+  return start >= 0 && end > start ? unfenced.slice(start, end + 1) : unfenced.trim();
 }
 
-export const costUSD = (m: string, tokIn: number, tokOut: number) => {
-  const p = PRICES[m] ?? { in: 0, out: 0 };
-  return (tokIn * p.in + tokOut * p.out) / 1e6;
+export function parseJSON<T = unknown>(text: string): T {
+  return JSON.parse(extractJSON(text)) as T;
+}
+
+async function callAnthropic(model: string, messages: ChatMessage[], json: boolean) {
+  anthropic ??= new Anthropic();
+  const system = [...messages.filter((m) => m.role === "system").map((m) => m.content), ...(json ? [JSON_ONLY] : [])].join("\n\n");
+  const res = await anthropic.messages.create({
+    model,
+    max_tokens: 16000,
+    ...(system ? { system } : {}),
+    messages: messages
+      .filter((m) => m.role !== "system")
+      .map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
+    output_config: { effort: "low" },
+  });
+  if (res.stop_reason === "refusal") throw new Error(`refusal: ${res.stop_details?.category ?? "unknown"}`);
+  const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+  return { text, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+}
+
+async function callNebius(model: string, messages: ChatMessage[], json: boolean) {
+  nebius ??= new OpenAI({ baseURL: NEBIUS_BASE_URL, apiKey: process.env.NEBIUS_API_KEY });
+  const msgs = json ? [{ role: "system" as const, content: JSON_ONLY }, ...messages] : messages;
+  const base = {
+    model,
+    messages: msgs,
+    temperature: 0,
+    max_tokens: 4000,
+    ...(model.includes("gpt-oss") ? { reasoning_effort: "low" as const } : {}),
+  };
+  let res;
+  try {
+    res = await nebius.chat.completions.create(json ? { ...base, response_format: { type: "json_object" } } : base);
+  } catch (e) {
+    // JSON mode not supported by this model → fall back to prompt-only JSON
+    if (json && e instanceof OpenAI.BadRequestError) res = await nebius.chat.completions.create(base);
+    else throw e;
+  }
+  return {
+    text: res.choices[0]?.message?.content ?? "",
+    inputTokens: res.usage?.prompt_tokens ?? 0,
+    outputTokens: res.usage?.completion_tokens ?? 0,
+  };
+}
+
+/**
+ * One LLM call. For json jobs the returned text is a parseable JSON object string
+ * (fences stripped; one retry on parse failure, then InvalidJSONError).
+ * `model` overrides the configured model (provider inferred from it) — used by evals.
+ */
+export async function complete(opts: { job: Job; messages: ChatMessage[]; json: boolean; model?: string }): Promise<Completion> {
+  const provider = opts.model ? providerForModel(opts.model) : llmProvider();
+  const model = opts.model ?? modelFor(opts.job, provider);
+  const call = provider === "anthropic" ? callAnthropic : callNebius;
+
+  const t0 = Date.now();
+  let inputTokens = 0, outputTokens = 0, text = "";
+  for (let attempt = 1; attempt <= (opts.json ? 2 : 1); attempt++) {
+    const r = await call(model, opts.messages, opts.json);
+    inputTokens += r.inputTokens;
+    outputTokens += r.outputTokens;
+    text = r.text;
+    if (!opts.json) break;
+    try {
+      text = JSON.stringify(parseJSON(r.text));
+      break;
+    } catch {
+      if (attempt === 2) {
+        logCall({ job: opts.job, provider, model, latencyMs: Date.now() - t0, inputTokens, outputTokens, ok: false });
+        throw new InvalidJSONError(`${provider}/${model} returned invalid JSON twice`);
+      }
+    }
+  }
+  const out = { text, latencyMs: Date.now() - t0, inputTokens, outputTokens, model, provider };
+  logCall({ job: opts.job, provider, model, latencyMs: out.latencyMs, inputTokens, outputTokens, ok: true });
+  return out;
+}
+
+function logCall(e: { job: Job; provider: Provider; model: string; latencyMs: number; inputTokens: number; outputTokens: number; ok: boolean }) {
+  console.log(`[llm] ${JSON.stringify(e)}`);
+}
+
+/** GET /v1/models on Nebius Token Factory (for picking model IDs). */
+export async function listNebiusModels(): Promise<string[]> {
+  nebius ??= new OpenAI({ baseURL: NEBIUS_BASE_URL, apiKey: process.env.NEBIUS_API_KEY });
+  const res = await nebius.models.list();
+  return res.data.map((m) => m.id).sort();
+}
+
+export const costUSD = (model: string, inputTokens: number, outputTokens: number) => {
+  const p = PRICES[model] ?? { in: 0, out: 0 };
+  return (inputTokens * p.in + outputTokens * p.out) / 1e6;
 };

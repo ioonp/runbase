@@ -1,72 +1,33 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import type { Result } from "@/lib/types";
+import ResultsCard from "./ResultsCard";
+import type { Intent } from "@/lib/intent";
+import type { Stay } from "@/lib/types";
 
-const Map = dynamic(() => import("./Map"), { ssr: false, loading: () => <div className="h-full w-full bg-stone-200" /> });
+const STARTERS = [
+  {
+    label: "Half marathon weekend",
+    text: "Lisbon half marathon weekend, 2 nights, near the start, early breakfast on race day, quiet room, max 180 a night",
+  },
+  {
+    label: "Holiday runs, partner at the beach",
+    text: "Lisbon, 4 nights, easy holiday runs 5–8 km, love trails and views, partner doesn't run and wants the beach, quiet",
+  },
+];
 
-const DEMO = {
-  A: "Lisbon half marathon weekend, 2 nights, stay near the start, early breakfast on race day, quiet room, max 180 a night",
-  B: "Lisbon, 4 nights, easy holiday runs 5–8 km, love trails and views, partner doesn't run and wants the beach, quiet",
-};
+type Msg =
+  | { role: "user"; content: string }
+  | { role: "assistant"; content: string; stays: Stay[]; intent: Intent | null; error?: boolean };
 
-const eur = (n: number) => `€${Math.round(n).toLocaleString("en-US")}`;
-
-export default function Home() {
-  const [brief, setBrief] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-  const [results, setResults] = useState<Result[]>([]);
-  const [selected, setSelected] = useState(0);
-  const [booking, setBooking] = useState<number | null>(null);
-  const [room, setRoom] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
+function useSpeech(onText: (text: string, final: boolean) => void) {
+  const [ok, setOk] = useState(false);
   const [listening, setListening] = useState(false);
-  const [micOk, setMicOk] = useState(false);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
-
   useEffect(() => {
     const w = window as any;
-    setMicOk(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
+    setOk(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
   }, []);
-
-  useEffect(() => {
-    cardRefs.current[selected]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [selected]);
-
-  async function search(text = brief) {
-    if (!text.trim() || loading) return;
-    setLoading(true);
-    setError(false);
-    setResults([]);
-    setBooking(null);
-    setRoom(null);
-    setDone(false);
-    try {
-      const res = await fetch("/api/search", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ brief: text }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      const data = await res.json();
-      setResults(data.results ?? []);
-      setSelected(0);
-      if (!data.results?.length) setError(true);
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function demo(key: keyof typeof DEMO) {
-    setBrief(DEMO[key]);
-    search(DEMO[key]);
-  }
-
-  function listen() {
+  function start() {
     const w = window as any;
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!SR || listening) return;
@@ -75,216 +36,186 @@ export default function Home() {
     rec.interimResults = true;
     rec.onresult = (e: any) => {
       const text = Array.from(e.results as ArrayLike<any>).map((r) => r[0].transcript).join("");
-      setBrief(text);
-      if (e.results[e.results.length - 1].isFinal) search(text);
+      onText(text, e.results[e.results.length - 1].isFinal);
     };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
     setListening(true);
     rec.start();
   }
+  return { ok, listening, start };
+}
 
-  function select(i: number) {
-    setSelected(i);
-    if (booking !== i) {
-      setBooking(null);
-      setRoom(null);
-      setDone(false);
+function Composer({
+  value,
+  onChange,
+  onSend,
+  busy,
+  big,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onSend: (text: string) => void;
+  busy: boolean;
+  big?: boolean;
+}) {
+  const mic = useSpeech((text, final) => {
+    onChange(text);
+    if (final) onSend(text);
+  });
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(value);
+      }}
+      className={`flex items-center rounded-full border border-stone-300 bg-white pl-5 shadow-sm focus-within:border-teal-700 focus-within:ring-4 focus-within:ring-teal-700/10 ${big ? "py-1.5" : "py-1"}`}
+    >
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Describe your running trip…"
+        aria-label="Message"
+        autoFocus={big}
+        className="min-w-0 flex-1 bg-transparent py-2 text-[16px] outline-none placeholder:text-stone-400"
+      />
+      {mic.ok && (
+        <button
+          type="button"
+          onClick={mic.start}
+          aria-label="Speak"
+          className={`mr-1 grid size-10 shrink-0 place-items-center rounded-full transition-colors ${mic.listening ? "bg-red-500 text-white" : "text-stone-500 hover:bg-stone-100"}`}
+        >
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+          </svg>
+        </button>
+      )}
+      <button
+        type="submit"
+        disabled={busy || !value.trim()}
+        aria-label="Send"
+        className="mr-1.5 grid size-10 shrink-0 place-items-center rounded-full bg-teal-700 text-white transition-colors hover:bg-teal-800 disabled:bg-stone-200 disabled:text-stone-400"
+      >
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5M6 11l6-6 6 6" />
+        </svg>
+      </button>
+    </form>
+  );
+}
+
+const EarlyAccess = () => (
+  <a href="mailto:?subject=RunBase%20early%20access" className="text-xs font-medium text-teal-700 underline-offset-2 hover:underline">
+    Get early access
+  </a>
+);
+
+export default function Home() {
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [msgs, busy]);
+
+  async function send(text: string) {
+    const content = text.trim();
+    if (!content || busy) return;
+    const history: Msg[] = [...msgs, { role: "user", content }];
+    setMsgs(history);
+    setDraft("");
+    setBusy(true);
+    const previousIntent = [...msgs].reverse().find((m): m is Extract<Msg, { role: "assistant" }> => m.role === "assistant" && !m.error)?.intent ?? null;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          messages: history.filter((m) => !(m.role === "assistant" && m.error)).map((m) => ({ role: m.role, content: m.content })),
+          previousIntent,
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      setMsgs((m) => [...m, { role: "assistant", content: data.reply, stays: data.results ?? [], intent: data.intent ?? null }]);
+    } catch {
+      setMsgs((m) => [...m, { role: "assistant", content: "Something went wrong. Try again.", stays: [], intent: null, error: true }]);
+    } finally {
+      setBusy(false);
     }
   }
 
-  return (
-    <main className="flex h-dvh flex-col">
-      <header className="z-10 border-b border-stone-200 bg-white px-4 py-3 shadow-sm">
-        <form
-          className="mx-auto flex max-w-5xl items-center gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            search();
-          }}
-        >
-          <span className="hidden text-lg font-semibold tracking-tight text-teal-700 sm:block">RunBase</span>
-          <div className="flex min-w-0 flex-1 items-center rounded-full border border-stone-300 bg-stone-50 pl-4 focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-600/20">
-            <input
-              value={brief}
-              onChange={(e) => setBrief(e.target.value)}
-              placeholder="Lisbon, 4 nights, 10 km easy runs…"
-              aria-label="Describe your trip"
-              className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] outline-none placeholder:text-stone-400"
-            />
-            {micOk && (
+  if (msgs.length === 0) {
+    return (
+      <main className="flex min-h-dvh flex-col px-4">
+        <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 pb-16">
+          <h1 className="text-center text-3xl font-semibold tracking-tight text-teal-800">RunBase</h1>
+          <Composer value={draft} onChange={setDraft} onSend={send} busy={busy} big />
+          <div className="flex flex-wrap justify-center gap-2">
+            {STARTERS.map((s) => (
               <button
+                key={s.label}
                 type="button"
-                onClick={listen}
-                aria-label="Speak your trip"
-                className={`mr-1 grid size-9 shrink-0 place-items-center rounded-full transition-colors ${listening ? "bg-red-500 text-white" : "text-stone-500 hover:bg-stone-200"}`}
+                onClick={() => send(s.text)}
+                className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm text-stone-700 transition-colors hover:border-teal-700 hover:text-teal-800"
               >
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <rect x="9" y="3" width="6" height="11" rx="3" />
-                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-                </svg>
+                {s.label}
               </button>
-            )}
-            <button
-              type="submit"
-              disabled={loading || !brief.trim()}
-              aria-label="Search"
-              className="mr-1 grid size-9 shrink-0 place-items-center rounded-full bg-teal-700 text-white transition-colors hover:bg-teal-800 disabled:bg-stone-300"
-            >
-              {loading ? (
-                <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-              ) : (
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              )}
-            </button>
+            ))}
           </div>
-          {(["A", "B"] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => demo(k)}
-              disabled={loading}
-              title={DEMO[k]}
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-stone-300 bg-white text-sm font-semibold text-stone-700 transition-colors hover:border-teal-600 hover:text-teal-700 disabled:opacity-50"
-            >
-              {k}
-            </button>
-          ))}
-        </form>
+        </div>
+        <footer className="pb-4 text-center">
+          <EarlyAccess />
+        </footer>
+      </main>
+    );
+  }
+
+  return (
+    <main className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-10 bg-[#f6f7f5]/90 px-4 py-3 backdrop-blur">
+        <div className="mx-auto max-w-2xl">
+          <button type="button" onClick={() => setMsgs([])} className="font-semibold tracking-tight text-teal-800">
+            RunBase
+          </button>
+        </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="relative h-[40vh] shrink-0 md:h-auto md:flex-1">
-          <Map results={results} selected={selected} onSelect={select} />
-        </div>
-
-        <aside className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-stone-100 p-3 md:w-[400px] md:flex-none">
-          {loading &&
-            [0, 1, 2].map((i) => (
-              <div key={i} className="overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div className="h-40 animate-pulse bg-stone-200" />
-                <div className="space-y-2 p-4">
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-stone-200" />
-                  <div className="h-4 w-1/3 animate-pulse rounded bg-stone-200" />
-                </div>
-              </div>
+      <div className="mx-auto w-full max-w-2xl flex-1 space-y-6 px-4 pb-40 pt-2">
+        {msgs.map((m, i) =>
+          m.role === "user" ? (
+            <div key={i} className="flex justify-end">
+              <p className="max-w-[85%] rounded-3xl rounded-br-lg bg-teal-700 px-4 py-2.5 text-[15px] text-white">{m.content}</p>
+            </div>
+          ) : (
+            <div key={i} className="space-y-3">
+              <p className={`text-[15px] ${m.error ? "text-stone-500" : "text-stone-800"}`}>{m.content}</p>
+              {m.stays.length > 0 && <ResultsCard stays={m.stays} />}
+            </div>
+          ),
+        )}
+        {busy && (
+          <div className="flex w-fit items-center gap-1 rounded-3xl bg-white px-4 py-3 shadow-sm" aria-label="Thinking">
+            {[0, 1, 2].map((d) => (
+              <span key={d} className="size-2 animate-bounce rounded-full bg-stone-400" style={{ animationDelay: `${d * 150}ms` }} />
             ))}
-
-          {!loading && error && (
-            <div className="rounded-2xl bg-white p-6 text-center text-stone-500 shadow-sm">No hotels found. Try again.</div>
-          )}
-
-          {!loading &&
-            !error &&
-            results.length === 0 &&
-            [0, 1, 2].map((i) => <div key={i} className="h-56 rounded-2xl border-2 border-dashed border-stone-300" />)}
-
-          {!loading &&
-            results.map((r, i) => {
-              const isSel = i === selected;
-              const isBooking = booking === i;
-              return (
-                <article
-                  key={r.id}
-                  ref={(el) => {
-                    cardRefs.current[i] = el;
-                  }}
-                  onClick={() => select(i)}
-                  className={`cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow ${isSel ? "ring-2 ring-teal-700" : "hover:shadow-md"}`}
-                >
-                  <div className="relative h-40 bg-stone-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.photo} alt={r.name} className="h-full w-full object-cover" loading="lazy" />
-                    <span className="absolute left-3 top-3 grid size-7 place-items-center rounded-full bg-white/95 text-sm font-semibold shadow">
-                      {i + 1}
-                    </span>
-                    <span
-                      className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-sm font-semibold tabular-nums shadow ${i === 0 ? "bg-teal-700 text-white" : "bg-white/95 text-teal-800"}`}
-                    >
-                      {r.match_pct}%
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4">
-                    <div className="min-w-0 flex-1">
-                      <h2 className="truncate font-semibold">{r.name}</h2>
-                      <p className="text-stone-600 tabular-nums">
-                        <span className="font-semibold text-stone-900">{eur(r.price_per_night)}</span> / night
-                      </p>
-                    </div>
-                    {!isBooking && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          select(i);
-                          setBooking(i);
-                          setRoom(null);
-                          setDone(false);
-                        }}
-                        className="rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
-                      >
-                        Book
-                      </button>
-                    )}
-                  </div>
-
-                  {isBooking && (
-                    <div className="space-y-2 border-t border-stone-100 p-4 pt-3" onClick={(e) => e.stopPropagation()}>
-                      {r.rooms.map((rm) => (
-                        <label
-                          key={rm.offerId}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-colors ${room === rm.offerId ? "border-teal-700 bg-teal-50" : "border-stone-200 hover:border-stone-300"}`}
-                        >
-                          <input
-                            type="radio"
-                            name={`room-${r.id}`}
-                            checked={room === rm.offerId}
-                            onChange={() => {
-                              setRoom(rm.offerId);
-                              setDone(false);
-                            }}
-                            className="accent-teal-700"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium">{rm.name}</span>
-                            <span className={`text-xs ${rm.refundable ? "text-teal-700" : "text-stone-500"}`}>
-                              {rm.refundable ? "Refundable" : "Non-refundable"}
-                            </span>
-                          </span>
-                          <span className="text-sm font-semibold tabular-nums">{eur(rm.price_total)}</span>
-                        </label>
-                      ))}
-                      <button
-                        disabled={!room || done}
-                        onClick={() => setDone(true)}
-                        className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-teal-700 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:bg-stone-300 data-[done=true]:bg-teal-700"
-                        data-done={done}
-                      >
-                        {done ? (
-                          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12l5 5L20 7" />
-                          </svg>
-                        ) : (
-                          "Continue to booking"
-                        )}
-                      </button>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-        </aside>
+          </div>
+        )}
+        <div ref={endRef} />
       </div>
 
-      <footer className="flex justify-end border-t border-stone-200 bg-white px-4 py-1.5">
-        <a
-          href="mailto:?subject=RunBase%20early%20access"
-          className="text-xs font-medium text-teal-700 underline-offset-2 hover:underline"
-        >
-          Get early access
-        </a>
-      </footer>
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-[#f6f7f5] from-70% to-transparent px-4 pb-3 pt-6">
+        <div className="mx-auto max-w-2xl space-y-2">
+          <Composer value={draft} onChange={setDraft} onSend={send} busy={busy} />
+          <div className="text-center">
+            <EarlyAccess />
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
