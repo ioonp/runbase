@@ -24,5 +24,8 @@ export const providerForModel = (model: string): Provider => (model.startsWith("
 export const profilesFileFor = (provider: Provider, model: string) =>
   `data/profiles.${provider}-${model.replace(/[^a-zA-Z0-9.]+/g, "-")}.json`;
 
-/** The profiles file the app reads: env PROFILES_FILE, else the Nebius SMALL_MODEL cache. */
-export const profilesFile = () => process.env.PROFILES_FILE || profilesFileFor("nebius", SMALL_MODEL);
+/** Production enrichment: Nemotron Super scored best on the gold set (F1 0.87, 1% bad quotes vs Qwen's 22%). */
+export const PROFILES_MODEL = NEMOTRON_MODEL;
+
+/** The profiles file the app reads: env PROFILES_FILE, else the production enrichment cache. */
+export const profilesFile = () => process.env.PROFILES_FILE || profilesFileFor("nebius", PROFILES_MODEL);

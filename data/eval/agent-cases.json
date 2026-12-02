@@ -1,5 +1,6 @@
 {
   "_note": "DRAFT agent eval cases — review before trusting. Each case: starting state, conversation ending in a user turn, expected outcome of that turn. Placeholders {thisWeekend}/{nextWeekend} resolve to the agent's own date rules at run time. Answer facts come from data/hotels.json and the Haiku profiles (pool/breakfast 'unknown' → the agent must say it doesn't know). Searches are skipped (no LiteAPI) — only the decision is scored. Cases with set 'hard' are adversarial: corrections, relative/past dates, prompt injection, guard triggers, need removal, hallucination bait and false premises.",
+  "profiles_file": "data/profiles.anthropic-claude-haiku-5-5.json",
   "cases": [
     {
       "id": "act-01-spain",

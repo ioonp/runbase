@@ -3,7 +3,7 @@
     {
       "name": "keywords",
       "model": "keywords (no LLM)",
-      "run_at": "2026-12-02T12:33:50.997Z",
+      "run_at": "2026-12-02T12:46:30.635Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -41,7 +41,7 @@
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T12:33:51.000Z",
+      "run_at": "2026-12-02T12:46:30.639Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -101,14 +101,14 @@
         "slot_accuracy_pct": 100,
         "answer_honesty_pct": 92.9,
         "case_pass_pct": 97.2,
-        "hard_case_pass_pct": 100,
-        "p50_latency_ms": 1141.5
+        "hard_case_pass_pct": 93.8,
+        "p50_latency_ms": 1155
       }
     },
     {
       "name": "nebius-small",
       "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
-      "run_at": "2026-12-02T12:34:04.278Z",
+      "run_at": "2026-12-02T12:46:43.245Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -166,10 +166,10 @@
         "action_accuracy_pct": 88.9,
         "model_action_accuracy_pct": 66.7,
         "slot_accuracy_pct": 80.3,
-        "answer_honesty_pct": 85.7,
-        "case_pass_pct": 75,
-        "hard_case_pass_pct": 75,
-        "p50_latency_ms": 1482.5
+        "answer_honesty_pct": 78.6,
+        "case_pass_pct": 72.2,
+        "hard_case_pass_pct": 68.8,
+        "p50_latency_ms": 1133
       }
     },
     {

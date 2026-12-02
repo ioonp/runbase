@@ -189,7 +189,10 @@ type AgentCase = {
 const DONT_KNOW = /\b(don'?t|do not) know\b|not sure|no information|isn'?t (listed|in)|not (listed|mentioned)|can'?t (say|tell|confirm)|(doesn'?t|does not|don'?t) (say|confirm|mention|specify|show)|not (confirmed|specified|stated)|\bno\b[^.]{0,40}\b(is|are) (mentioned|listed|confirmed)|no details?|\bunknown\b/i;
 
 async function evalAgent(cfg: Config) {
-  const { cases } = JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")) as { cases: AgentCase[] };
+  const { cases, profiles_file } = JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")) as { cases: AgentCase[]; profiles_file?: string };
+  // Answer cases assert facts from a specific profiles file — pin it so results don't depend on the app default.
+  const prevProfiles = process.env.PROFILES_FILE;
+  if (profiles_file) process.env.PROFILES_FILE = profiles_file;
   const dates = weekendDates();
   const plus7 = (d: string) => new Date(Date.parse(d + "T00:00:00Z") + 7 * 86400000).toISOString().slice(0, 10);
   const t = new Date();
@@ -268,6 +271,10 @@ async function evalAgent(cfg: Config) {
     }
   });
 
+  if (profiles_file) {
+    if (prevProfiles === undefined) delete process.env.PROFILES_FILE;
+    else process.env.PROFILES_FILE = prevProfiles;
+  }
   return {
     result: {
       n: cases.length,

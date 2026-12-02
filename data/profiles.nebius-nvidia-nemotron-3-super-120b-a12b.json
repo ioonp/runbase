@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "lpc06f9",
+    "name": "Chiado Arty Flats",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Mit offenem Fenster schlafen ist für Lärmempfindliche eher nicht möglich, bei geschlossenem Fenster ist es schön ruhig."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Situated near Camões Square and trendy Bairro Alto, guests have easy access to popular restaurants, bars, and shops."
+    }
+  },
+  {
+    "id": "lp6556f962",
+    "name": "Blue Liberdade Hotel",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Apesar de estar numa localização bastante movimentada, as janelas não deixam o ruído prevalecer no quarto."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "inúmeras lojas e restaurantes"
+    }
+  },
+  {
+    "id": "lp655759cb",
+    "name": "Wine & Books Lisboa Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "The bedrooms were quiet as was the hotel."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Ideally located in the Ajuda district, our hotel provides easy access to popular landmarks such as Jeronimos Monastery and Commerce Square."
+    }
+  },
+  {
+    "id": "lp655aa1fc",
+    "name": "Altis Belem Hotel & Spa, a Member of Design Hotels",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "indoor and outdoor pools, spa, and rooftop sun deck."
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "The room was quiet and well appointed, light and airy."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Great location on the river."
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "indoor and outdoor pools, spa, and rooftop sun deck."
+    }
+  },
+  {
+    "id": "lp6660b",
+    "name": "MYRIAD by SANA Hotels",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Swimming pool"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Parque das Nações"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "SAYANNA WELLNESS & SPA"
+    }
+  },
+  {
+    "id": "lp65551b60",
+    "name": "Moxy Lisboa Oriente",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Enjoy a fitness centre"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Yövyimme 14. Kerroksessa, josta oli hienot näkymät joelle."
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Lähellä hyviä kulkuyhteyksiä ja shoppailu mahdollisuuksia."
+    }
+  },
+  {
+    "id": "lp6a185",
+    "name": "Hotel Ibis Lisboa Parque das Nações",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "fitness center with garden views and a sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "fitness center with garden views and a sauna"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "No bothering with outside noise."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Situated in the Parque das Nações"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "guests can easily explore nearby attractions such as the Atlântico Pavillion and Lisbon Casino within minutes."
+    }
+  },
+  {
+    "id": "lp96bb1",
+    "name": "Your Lisbon Home Parque das Nações",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "unknown",
+      "quote": null
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "unknown",
+      "quote": null
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Parque das Nações"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Convenient Location near Major Attractions"
+    }
+  },
+  {
+    "id": "lp656ced94",
+    "name": "Hotel Principe Avila",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "With attractions like Miradouro da Senhora do Monte and Rossio just a short distance away"
+    }
+  },
+  {
+    "id": "lp6558eae2",
+    "name": "LUSTER Hotel",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "outdoor swimming pool, indoor pool, sauna, hot tub, and hammam"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Situated near Miradouro da Senhora do Monte and Rossio"
+    }
+  },
+  {
+    "id": "lp6557cb96",
+    "name": "Alvalade Palace",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "soundproof rooms, ensuring a peaceful stay."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Luxurious Garden Setting"
+    },
+    "partner_friendly": {
+      "value": "unknown",
+      "quote": null
+    }
+  },
+  {
+    "id": "lp657b3fbd",
+    "name": "Metropolitan Living Lisbon - Laranjeiras",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "It was very clean, spacious and quiet"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Garden"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "très bon emplacement, proche du zoo de Lisbonne et des transports"
+    }
+  },
+  {
+    "id": "lp1caf4",
+    "name": "NH Lisboa Campo Grande",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Indulge in the hotel's sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Rustig goed slapen"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Take a stroll in Campo Grande Park"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Restaurant"
+    }
+  },
+  {
+    "id": "lpa86b6",
+    "name": "Palácio das Especiarias",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "unknown",
+      "quote": null
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Super emplacement en plein centre historique de Lisbonne !"
+    }
+  },
+  {
+    "id": "lpaf35b",
+    "name": "Corpo Santo Lisbon Historical Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Mysigt spa med fri tillgång till det under vistelsen"
+    }
+  },
+  {
+    "id": "lpa4da1",
+    "name": "Tesouro da Baixa by Shiadu",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "ruhig dennoch mitten im Zentrum."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Zeer goed gelegen op 5 minuutjes wandelen van het Praca Do Commercio langs 2 grote pleinen en een winkelwandelstraat."
+    }
+  },
+  {
+    "id": "lp97b74",
+    "name": "Almaria - Ex Libris Apartments | Chiado",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Spa/wellness center"
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "we found it quite quiet, as the windows were newer and well insulated"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Spa/wellness center"
+    }
+  },
+  {
+    "id": "lp65571baa",
+    "name": "54 São Paulo - Exclusive Apartment Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "very silent in the room"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "garden for relaxation"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Within easy walking distance to restaurants, Time Out Market, train station and Hop on Hop Off buses."
+    }
+  },
+  {
+    "id": "lp6d949",
+    "name": "Meliá Lisboa Aeroporto",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Gutes Frühstück ab 4 Uhr"
+    },
+    "laundry": {
+      "value": "unknown",
+      "quote": null
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "swimming pools, hot tub, sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "full specialist support at the gym"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "El Spa with swimming pools, hot tub, sauna, and more."
+    }
+  },
+  {
+    "id": "lp660df",
+    "name": "Lisboa Carmo Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "ממש שקט בערב ובבוקר"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "just a short walk from the vibrant Bairro Alto district and various restaurants, bars, and shops."
+    }
+  },
+  {
+    "id": "lp657952d2",
+    "name": "Look Living, Lisbon Design Apartments",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast takeaway containers"
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Spacious, quiet and very comfortable!"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "river view from the loft"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Sightseeing tours and a car rental service are available nearby, allowing guests to easily access attractions like St. George's Castle"
+    }
+  },
+  {
+    "id": "lpb6207",
+    "name": "Villa Baixa - Lisbon Luxury Apartments",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "the room and the entire building are very quiet."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Indulge in the vibrant culinary scene with a variety of dining options within walking distance."
+    }
+  },
+  {
+    "id": "lp6a139",
+    "name": "Hotel Santa Justa",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "the hotel offers services ranging from restaurant reservations to laundry and dry cleaning."
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Spa/wellness center"
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "pas de bruit dans la chambre venant de l'extérieur."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "right in the heart of historic Lisbon within walking distance to so many restaurants and bars."
+    }
+  },
+  {
+    "id": "lp6c8b5",
+    "name": "Portugal Boutique Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "soundproofing"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "easy access to Bairro Alto's vibrant nightlife, Chiado's shopping district"
+    }
+  },
+  {
+    "id": "lp36b7f",
+    "name": "EPIC SANA Marquês Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "старт всех обзорных автобусов"
+    }
+  },
+  {
+    "id": "lp9fdca",
+    "name": "Lisboa Pessoa Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Swimming pool"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Garden"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Spa/wellness center"
+    }
+  },
+  {
+    "id": "lp74dd5",
+    "name": "Jupiter Lisboa Hotel - Rooftop & Spa",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "unknown",
+      "quote": null
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Enjoy the stunning panoramic views from the rooftop while taking a refreshing dip in one of the two outdoor swimming pools."
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Benefit from 24-hour room service, a 24-hour fitness centre, and a 24-hour front desk providing shuttle services, car rentals, and ticket assistance."
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "The room was very spacious, comfortable, clean and quiet."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "unknown",
+      "quote": null
+    }
+  },
+  {
+    "id": "lp655712e9",
+    "name": "Residentas Arco do Bandeira",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Il y a un lave-linge, mais nous n'avons pas vu d'etendoir, ce qui aurait été pratique."
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "位置好，比较安静也很方便。"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Amazing stay. Just steps from Rossio square."
+    }
+  },
+  {
+    "id": "lp398e2",
+    "name": "Hotel Cascais Miragem Health & Spa",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "outdoor infinity pool"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Beachfront"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Spa"
+    }
+  },
+  {
+    "id": "lp3074d",
+    "name": "The Albatroz Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "The sea-view swimming pool and sunny terrace provide a relaxing retreat."
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "refreshingly quiet at night."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "unknown",
+      "quote": null
+    },
+    "partner_friendly": {
+      "value": "unknown",
+      "quote": null
+    }
+  },
+  {
+    "id": "lp3577f",
+    "name": "Vila Bicuda Resort",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Two outdoor swimming pools"
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "endroit calme"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Sintra/Cascais Natural Park"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Just a short drive away from Cascais, guests can explore the shops, cafes, and bars"
+    }
+  },
+  {
+    "id": "lpa253b",
+    "name": "Eurostars Cascais",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Seasonal outdoor pool"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Soundproof rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "muy bien comunicado por el paseo marítimo"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Gourmet Dining Experience : Indulge in delicious meals at the hotel's restaurant and bar"
+    }
+  },
+  {
+    "id": "lp2a41e",
+    "name": "Hotel Fortaleza do Guincho Relais & Châteaux",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "unknown",
+      "quote": null
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Beachfront"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Michelin star award-winning restaurant"
+    }
+  },
+  {
+    "id": "lp60a63",
+    "name": "Casa Vela Boutique House & SPA",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Swimming pool"
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "nice quiet neighborhood"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Scenic Garden Terraces"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "within a short walk of the town"
+    }
+  },
+  {
+    "id": "lp3e677",
+    "name": "Grande Real Villa Itália Hotel & Spa - A Leading Hotel of the World",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "unknown",
+      "quote": null
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "al lado de la playa y del centro de Cascais"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "al lado de la playa y del centro de Cascais"
+    }
+  },
+  {
+    "id": "lp4acd1",
+    "name": "Pergola Boutique Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "I had a large room for one night then requested another which was quieter."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Nestled among vibrant flower gardens"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "proximity to Cascais’ beach and its bustling eateries"
+    }
+  },
+  {
+    "id": "lp38396",
+    "name": "EVOLUTION Cascais-Estoril Hotel",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "indoor pool, sauna, and steam bath"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "fitness room"
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Clean and quiet."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Beachfront"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "the entire beach right there to enjoy"
+    }
+  },
+  {
+    "id": "lp31d8a",
+    "name": "Palácio Estoril Hotel, Golf & Wellness",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Sauna"
+    },
+    "gym_treadmill": {
+      "value": "yes",
+      "quote": "Fitness center"
+    },
+    "quiet": {
+      "value": "unknown",
+      "quote": null
+    },
+    "good_for_running_mentions": {
+      "value": "yes",
+      "quote": "铁人三项比赛"
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "lush gardens"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Beach"
+    }
+  },
+  {
+    "id": "lp819f9",
+    "name": "Villa Vasco da Gama",
+    "early_breakfast": {
+      "value": "yes",
+      "quote": "Breakfast was great and opened especially for Ironman event at 5am on 17th October."
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "yes",
+      "quote": "Swimming pool"
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Quiet and relaxing."
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "Beach"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "Situated within walking distance to local beaches, restaurants, and bars, and just a short drive away from Lisbon and Sintra"
+    }
+  },
+  {
+    "id": "lp656cedc1",
+    "name": "BCascais Boutique House by APT IIN Cascais Center",
+    "early_breakfast": {
+      "value": "unknown",
+      "quote": null
+    },
+    "laundry": {
+      "value": "yes",
+      "quote": "Laundry washed per local authority guidelines"
+    },
+    "sauna_or_pool": {
+      "value": "unknown",
+      "quote": null
+    },
+    "gym_treadmill": {
+      "value": "unknown",
+      "quote": null
+    },
+    "quiet": {
+      "value": "yes",
+      "quote": "Comfortable Soundproof Rooms"
+    },
+    "good_for_running_mentions": {
+      "value": "unknown",
+      "quote": null
+    },
+    "near_promenade_or_park": {
+      "value": "yes",
+      "quote": "near Ribeira Beach"
+    },
+    "partner_friendly": {
+      "value": "yes",
+      "quote": "near Ribeira Beach"
+    }
+  }
+]
