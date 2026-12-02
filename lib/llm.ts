@@ -1,24 +1,28 @@
-// One JSON-returning LLM call, routed to Nebius (OpenAI-compatible) or Anthropic (official SDK).
+// One JSON-returning LLM call. The provider is picked from the model ID:
+// claude-* → Anthropic (official SDK), anything else → Nebius Token Factory (OpenAI-compatible).
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 import { nebius } from "./clients";
-import { model, provider, PRICES, type Role } from "./config";
+import { providerFor, PRICES } from "./config";
 
 export type LLMResult<T> = { data: T; model: string; tokIn: number; tokOut: number; ms: number };
+
+/** The model answered, but not with JSON matching the schema. Counted separately in evals. */
+export class InvalidJSONError extends Error {}
 
 let anthropicClient: Anthropic | null = null;
 
 export async function jsonCall<T>(opts: {
-  role: Role;
+  model: string;
   system: string;
   user: string;
   schema: z.ZodType<T>;
 }): Promise<LLMResult<T>> {
-  const m = model(opts.role);
+  const m = opts.model;
   const t0 = Date.now();
 
-  if (provider() === "anthropic") {
+  if (providerFor(m) === "anthropic") {
     anthropicClient ??= new Anthropic();
     const res = await anthropicClient.messages.parse({
       model: m,
@@ -28,7 +32,7 @@ export async function jsonCall<T>(opts: {
       output_config: { effort: "low", format: zodOutputFormat(opts.schema) },
     });
     if (res.stop_reason === "refusal") throw new Error(`refusal: ${res.stop_details?.category ?? "unknown"}`);
-    if (!res.parsed_output) throw new Error(`no parsed output (stop_reason=${res.stop_reason})`);
+    if (!res.parsed_output) throw new InvalidJSONError(`no parsed output (stop_reason=${res.stop_reason})`);
     return { data: res.parsed_output, model: m, tokIn: res.usage.input_tokens, tokOut: res.usage.output_tokens, ms: Date.now() - t0 };
   }
 
@@ -44,7 +48,12 @@ export async function jsonCall<T>(opts: {
     ...(m.includes("gpt-oss") ? { reasoning_effort: "low" as const } : {}),
   });
   const content = res.choices[0].message.content ?? "";
-  const data = opts.schema.parse(JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1)));
+  let data: T;
+  try {
+    data = opts.schema.parse(JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1)));
+  } catch (e) {
+    throw new InvalidJSONError(`invalid JSON from ${m}: ${(e as Error).message.slice(0, 200)}`);
+  }
   return { data, model: m, tokIn: res.usage?.prompt_tokens ?? 0, tokOut: res.usage?.completion_tokens ?? 0, ms: Date.now() - t0 };
 }
 

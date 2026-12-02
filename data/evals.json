@@ -1,0 +1,13 @@
+{
+  "_note": "Placeholder row so /evals renders. Replace with real eval results.",
+  "rows": [
+    {
+      "name": "baseline (placeholder)",
+      "f1": null,
+      "verified_quotes_pct": null,
+      "valid_json_pct": null,
+      "p50_latency_ms": null,
+      "cost_per_1000_hotels_usd": null
+    }
+  ]
+}

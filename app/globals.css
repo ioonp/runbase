@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  background: #f6f7f5;
+  color: #14171a;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Leaflet price pins */
+.pin {
+  display: inline-block;
+  width: max-content;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #14171a;
+  font: 600 13px/1.1 var(--font-geist-sans), system-ui, sans-serif;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 1px rgb(0 0 0 / 0.08);
+  transition: transform 120ms ease-out, background-color 120ms, color 120ms;
+  cursor: pointer;
+}
+.pin.top {
+  background: #0f766e;
+  color: #fff;
+}
+.pin.active {
+  background: #14171a;
+  color: #fff;
+  transform: translate(-50%, -100%) scale(1.15);
+  z-index: 1000;
+}
+.leaflet-div-icon.pin-wrap {
+  background: none;
+  border: none;
 }
