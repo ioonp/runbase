@@ -9,7 +9,7 @@ type Row = {
   model: string;
   enrich: { f1_macro: Num; verified_quotes_pct: Num; valid_json_pct: Num; p50_latency_ms: Num; cost_per_1000_hotels_usd: Num } | null;
   intent: { field_accuracy_pct: Num; valid_json_pct: Num; p50_latency_ms: Num } | null;
-  agent?: { action_accuracy_pct: Num; model_action_accuracy_pct: Num; slot_accuracy_pct: Num; answer_honesty_pct: Num; p50_latency_ms: Num } | null;
+  agent?: { action_accuracy_pct: Num; model_action_accuracy_pct: Num; slot_accuracy_pct: Num; answer_honesty_pct: Num; hard_case_pass_pct?: Num; hard_n?: number; p50_latency_ms: Num } | null;
 };
 type Method = {
   gold_hotels: number;
@@ -19,6 +19,7 @@ type Method = {
   briefs: number;
   briefs_reviewed: boolean;
   agent_cases?: number;
+  agent_hard_cases?: number;
   agent_cases_reviewed?: boolean;
 };
 
@@ -114,7 +115,7 @@ export default function EvalsPage() {
         <h2 className="font-medium text-ink">Agent turns</h2>
         {agentRows.length ? (
           <Table
-            head={["Config", "Model", "Action", "Model action (pre-guard)", "Slots & chips", "Answer honesty", "p50 latency"]}
+            head={["Config", "Model", "Action", "Model action (pre-guard)", "Slots & chips", "Answer honesty", "Hard cases passed", "p50 latency"]}
             rows={agentRows.map((r) => [
               r.name,
               r.model,
@@ -122,6 +123,7 @@ export default function EvalsPage() {
               pc(r.agent!.model_action_accuracy_pct),
               pc(r.agent!.slot_accuracy_pct),
               pc(r.agent!.answer_honesty_pct),
+              pc(r.agent!.hard_case_pass_pct),
               ms(r.agent!.p50_latency_ms),
             ])}
           />
@@ -144,7 +146,8 @@ export default function EvalsPage() {
           </li>
           {m.agent_cases != null && (
             <li>
-              Agent: {m.agent_cases} scripted turns{m.agent_cases_reviewed ? " (human-reviewed)" : " (review pending)"}; answers must come from hotel data or say &ldquo;I don&rsquo;t know&rdquo;.
+              Agent: {m.agent_cases} scripted turns{m.agent_hard_cases ? `, ${m.agent_hard_cases} adversarial` : ""}
+              {m.agent_cases_reviewed ? " (human-reviewed)" : " (review pending)"}; answers must come from hotel data or say &ldquo;I don&rsquo;t know&rdquo;. Single runs vary by a case or two.
             </li>
           )}
         </ul>

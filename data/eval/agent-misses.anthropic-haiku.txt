@@ -1,1 +1,3 @@
-
+[hard] hard-01-correction: action ask (model ask, guards -) want search — "Lisbon city it is, checking in 2026-12-18 for 3 nights. Any running needs, like riverside routes, a park nearby, or early breakfast?"
+[hard] hard-02-weekend-after-next: action ask (model ask, guards -) want search — "Cascais it is, 2 nights. Do you mean check-in Friday 11 December or Friday 18 December?"
+[hard] hard-02-weekend-after-next: checkin got null want "2026-12-18"

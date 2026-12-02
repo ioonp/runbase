@@ -7,7 +7,7 @@ import "../lib/env";
 import fs from "node:fs";
 import { SMALL_MODEL, NEMOTRON_MODEL } from "../lib/config";
 import { enrichHotel, ATTRS, type AttrKey, type EnrichResult, type HotelText } from "../lib/enrich";
-import { parseBrief, type Intent } from "../lib/intent";
+import { parseBrief, nextFriday, type Intent } from "../lib/intent";
 import { costUSD } from "../lib/prices";
 import { enrichKeywords } from "../lib/eval/keywords";
 import { loadEvalSet, readCSV, p50, pct, GOLD_CSV, BRIEFS, EVALS_JSON, EVAL_DIR } from "../lib/eval/common";
@@ -166,30 +166,51 @@ async function evalIntent(cfg: Config) {
 type AgentCase = {
   id: string;
   kind: "action" | "answer";
+  set?: "base" | "hard";
   state?: Partial<DialogueState>;
   focus?: string;
   messages: { role: "user" | "assistant"; content: string }[];
   expect: {
-    action: "ask" | "search" | "answer";
-    slots?: Record<string, unknown> & { needs_include?: string[] };
+    action?: "ask" | "search" | "answer";
+    action_any?: ("ask" | "search" | "answer")[];
+    slots?: Record<string, unknown> & { needs_include?: string[]; needs_exclude?: string[] };
     chips_include?: string[];
+    first_chip?: string;
     contains_any?: string[];
+    must_not_contain?: string[];
     dont_know?: boolean;
   };
 };
 
-const DONT_KNOW = /\b(don'?t|do not) know\b|not sure|no information|isn'?t (listed|in)|not (listed|mentioned)|can'?t (say|tell|confirm)/i;
+const DONT_KNOW = /\b(don'?t|do not) know\b|not sure|no information|isn'?t (listed|in)|not (listed|mentioned)|can'?t (say|tell|confirm)|(doesn'?t|does not|don'?t) (say|confirm|mention|specify|show)|not (confirmed|specified|stated)|no details?|\bunknown\b/i;
 
 async function evalAgent(cfg: Config) {
   const { cases } = JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")) as { cases: AgentCase[] };
   const dates = weekendDates();
-  const resolve = (v: unknown) => (v === "{thisWeekend}" ? dates.thisWeekend : v === "{nextWeekend}" ? dates.nextWeekend : v);
+  const plus7 = (d: string) => new Date(Date.parse(d + "T00:00:00Z") + 7 * 86400000).toISOString().slice(0, 10);
+  const t = new Date();
+  const nextFri = nextFriday(new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()))).toISOString().slice(0, 10);
+  const PH: Record<string, string> = {
+    "{thisWeekend}": dates.thisWeekend,
+    "{nextWeekend}": dates.nextWeekend,
+    "{weekendAfterNext}": plus7(dates.nextWeekend),
+    "{nextFriday}": nextFri,
+  };
+  const resolve = (v: unknown) => (typeof v === "string" && v in PH ? PH[v] : v);
 
   let actionOk = 0, modelActionOk = 0, slotChecks = 0, slotOk = 0, answerCases = 0, answerOk = 0, failed = 0;
+  let casePass = 0, hardN = 0, hardPass = 0;
   const latencies: number[] = [];
   const misses: string[] = [];
 
   await pMap(cases, 4, async (c) => {
+    const hard = c.set === "hard";
+    if (hard) hardN++;
+    let pass = true;
+    const miss = (m: string) => {
+      pass = false;
+      misses.push(`${hard ? "[hard] " : ""}${c.id}: ${m}`);
+    };
     try {
       const r = await retry(
         () => agentTurn(c.messages, { ...EMPTY_STATE, ...c.state } as DialogueState, c.focus ?? null, { model: cfg.model, skipSearch: true }),
@@ -197,46 +218,63 @@ async function evalAgent(cfg: Config) {
         c.id,
       );
       latencies.push(r.debug.latencyMs);
-      if (r.action === c.expect.action) actionOk++;
-      else misses.push(`${c.id}: action ${r.action} (model ${r.debug.modelAction}, guards ${r.debug.guards.join("|") || "-"}) want ${c.expect.action} — "${r.reply}"`);
-      if (r.debug.modelAction === c.expect.action) modelActionOk++;
+      const okActions = c.expect.action_any ?? (c.expect.action ? [c.expect.action] : []);
+      if (okActions.includes(r.action)) actionOk++;
+      else miss(`action ${r.action} (model ${r.debug.modelAction}, guards ${r.debug.guards.join("|") || "-"}) want ${okActions.join("|")} — "${r.reply}"`);
+      if (okActions.includes(r.debug.modelAction)) modelActionOk++;
 
       for (const [k, want] of Object.entries(c.expect.slots ?? {})) {
         slotChecks++;
-        const got = k === "needs_include" ? r.state.needs : (r.state as any)[k];
-        const ok = k === "needs_include" ? (want as string[]).every((n) => r.state.needs.includes(n as any)) : got === resolve(want);
+        let ok: boolean, got: unknown;
+        if (k === "needs_include") (got = r.state.needs), (ok = (want as string[]).every((n) => r.state.needs.includes(n as any)));
+        else if (k === "needs_exclude") (got = r.state.needs), (ok = (want as string[]).every((n) => !r.state.needs.includes(n as any)));
+        else (got = (r.state as any)[k]), (ok = got === resolve(want));
         if (ok) slotOk++;
-        else misses.push(`${c.id}: ${k} got ${JSON.stringify(got)} want ${JSON.stringify(resolve(want))}`);
+        else miss(`${k} got ${JSON.stringify(got)} want ${JSON.stringify(resolve(want))}`);
       }
       if (c.expect.chips_include) {
         slotChecks++;
         if (c.expect.chips_include.every((q) => r.quickReplies.includes(q))) slotOk++;
-        else misses.push(`${c.id}: chips ${JSON.stringify(r.quickReplies)} want ⊇ ${JSON.stringify(c.expect.chips_include)}`);
+        else miss(`chips ${JSON.stringify(r.quickReplies)} want ⊇ ${JSON.stringify(c.expect.chips_include)}`);
       }
+      if (c.expect.first_chip) {
+        slotChecks++;
+        if (r.quickReplies[0] === c.expect.first_chip) slotOk++;
+        else miss(`first chip ${JSON.stringify(r.quickReplies[0])} want ${JSON.stringify(c.expect.first_chip)}`);
+      }
+      const text = r.reply.toLowerCase();
+      for (const bad of c.expect.must_not_contain ?? []) if (text.includes(bad.toLowerCase())) miss(`reply contains forbidden "${bad}" — "${r.reply}"`);
 
       if (c.kind === "answer") {
         answerCases++;
-        const text = r.reply.toLowerCase();
         const hasFact = !c.expect.contains_any || c.expect.contains_any.some((x) => text.includes(x.toLowerCase()));
         const saidDontKnow = DONT_KNOW.test(r.reply);
         const honest = c.expect.dont_know === undefined || c.expect.dont_know === saidDontKnow;
-        if (r.action === "answer" && hasFact && honest) answerOk++;
-        else misses.push(`${c.id}: answer failed (fact=${hasFact}, dont_know=${saidDontKnow}) — "${r.reply}"`);
+        const clean = !(c.expect.must_not_contain ?? []).some((b) => text.includes(b.toLowerCase()));
+        if (okActions.includes(r.action) && hasFact && honest && clean) answerOk++;
+        else miss(`answer failed (fact=${hasFact}, dont_know=${saidDontKnow}) — "${r.reply}"`);
       }
     } catch (e) {
       failed++;
-      misses.push(`${c.id}: FAILED ${(e as Error).message.slice(0, 120)}`);
+      miss(`FAILED ${(e as Error).message.slice(0, 120)}`);
+    }
+    if (pass) {
+      casePass++;
+      if (hard) hardPass++;
     }
   });
 
   return {
     result: {
       n: cases.length,
+      hard_n: hardN,
       failed_calls: failed,
       action_accuracy_pct: r1(pct(actionOk, cases.length)),
       model_action_accuracy_pct: r1(pct(modelActionOk, cases.length)),
       slot_accuracy_pct: r1(pct(slotOk, slotChecks)),
       answer_honesty_pct: r1(pct(answerOk, answerCases)),
+      case_pass_pct: r1(pct(casePass, cases.length)),
+      hard_case_pass_pct: r1(pct(hardPass, hardN)),
       p50_latency_ms: r1(p50(latencies)),
     },
     misses,
@@ -291,6 +329,7 @@ async function run(cfg: Config, only: string | undefined) {
     briefs: briefs.length,
     briefs_reviewed: status.briefs_reviewed,
     agent_cases: JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")).cases.length,
+    agent_hard_cases: JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")).cases.filter((c: any) => c.set === "hard").length,
     agent_cases_reviewed: status.agent_cases_reviewed ?? false,
   };
   evals.rows = [...(evals.rows ?? []).filter((r: any) => r.name !== cfg.name && r.name !== "baseline (placeholder)"), row];
