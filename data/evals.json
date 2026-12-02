@@ -129,7 +129,7 @@
         "p50_latency_ms": 4852.5,
         "tokens_in": 50332,
         "tokens_out": 7557,
-        "cost_per_1000_hotels_usd": null,
+        "cost_per_1000_hotels_usd": 0.24,
         "f1_attributes": [
           "early_breakfast",
           "gym_treadmill",
@@ -196,7 +196,7 @@
         "p50_latency_ms": 8778,
         "tokens_in": 51550,
         "tokens_out": 47295,
-        "cost_per_1000_hotels_usd": null,
+        "cost_per_1000_hotels_usd": 1.93,
         "f1_attributes": [
           "early_breakfast",
           "gym_treadmill",
