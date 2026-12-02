@@ -31,7 +31,7 @@
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T11:39:33.682Z",
+      "run_at": "2026-12-02T12:04:44.753Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -72,6 +72,15 @@
         },
         "valid_json_pct": 100,
         "p50_latency_ms": 1041.5
+      },
+      "agent": {
+        "n": 20,
+        "failed_calls": 0,
+        "action_accuracy_pct": 100,
+        "model_action_accuracy_pct": 100,
+        "slot_accuracy_pct": 100,
+        "answer_honesty_pct": 100,
+        "p50_latency_ms": 1048
       }
     }
   ],
@@ -81,6 +90,8 @@
     "gold_labeller": "claude-sonnet-5-5 (draft)",
     "gold_reviewed": false,
     "briefs": 20,
-    "briefs_reviewed": false
+    "briefs_reviewed": false,
+    "agent_cases": 20,
+    "agent_cases_reviewed": false
   }
 }

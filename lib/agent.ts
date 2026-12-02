@@ -32,7 +32,14 @@ export const EMPTY_STATE: DialogueState = {
 };
 
 export type Action = "ask" | "search" | "answer";
-export type AgentResult = { action: Action; reply: string; quickReplies: string[]; state: DialogueState; results: Stay[] };
+export type AgentResult = {
+  action: Action;
+  reply: string;
+  quickReplies: string[];
+  state: DialogueState;
+  results: Stay[];
+  debug: { modelAction: Action; guards: string[]; latencyMs: number; inputTokens: number; outputTokens: number; model: string };
+};
 
 // ---------- dates ----------
 
@@ -43,7 +50,7 @@ const todayUTC = () => {
 };
 const plusDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
 
-function weekendDates() {
+export function weekendDates() {
   const t = todayUTC();
   const dow = t.getUTCDay(); // 0 Sun … 6 Sat
   const thisWeekend = dow === 6 || dow === 0 ? t : plusDays(t, 5 - dow);
@@ -168,7 +175,12 @@ const ASK_FOR: Record<"area" | "dates", { reply: string; chips: string[] }> = {
 
 // ---------- turn ----------
 
-export async function agentTurn(messages: ChatTurn[], incoming: DialogueState, focusHotelId: string | null): Promise<AgentResult> {
+export async function agentTurn(
+  messages: ChatTurn[],
+  incoming: DialogueState,
+  focusHotelId: string | null,
+  opts: { model?: string; skipSearch?: boolean } = {}, // evals: any model, no LiteAPI call
+): Promise<AgentResult> {
   const state: DialogueState = { ...EMPTY_STATE, ...incoming };
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
   const transcript = messages
@@ -185,7 +197,7 @@ export async function agentTurn(messages: ChatTurn[], incoming: DialogueState, f
     },
   ];
 
-  const r = await complete({ job: "intent", json: true, messages: prompt });
+  const r = await complete({ job: "intent", json: true, messages: prompt, model: opts.model });
   const out = ModelOut.parse(JSON.parse(r.text));
 
   // merge: model update, then deterministic overrides from tapped replies
@@ -233,7 +245,7 @@ export async function agentTurn(messages: ChatTurn[], incoming: DialogueState, f
   reply = cleanReply(reply || (action === "search" ? "Here are stays that fit." : "Tell me a bit more?"));
 
   let results: Stay[] = [];
-  if (action === "search") {
+  if (action === "search" && !opts.skipSearch) {
     results = await search({
       area: next.area!,
       checkin: next.checkin!,
@@ -266,5 +278,12 @@ export async function agentTurn(messages: ChatTurn[], incoming: DialogueState, f
     tokens_out: r.outputTokens,
   });
 
-  return { action, reply, quickReplies, state: next, results };
+  return {
+    action,
+    reply,
+    quickReplies,
+    state: next,
+    results,
+    debug: { modelAction: out.action, guards, latencyMs: r.latencyMs, inputTokens: r.inputTokens, outputTokens: r.outputTokens, model: r.model },
+  };
 }

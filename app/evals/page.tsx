@@ -9,6 +9,7 @@ type Row = {
   model: string;
   enrich: { f1_macro: Num; verified_quotes_pct: Num; valid_json_pct: Num; p50_latency_ms: Num; cost_per_1000_hotels_usd: Num } | null;
   intent: { field_accuracy_pct: Num; valid_json_pct: Num; p50_latency_ms: Num } | null;
+  agent?: { action_accuracy_pct: Num; model_action_accuracy_pct: Num; slot_accuracy_pct: Num; answer_honesty_pct: Num; p50_latency_ms: Num } | null;
 };
 type Method = {
   gold_hotels: number;
@@ -17,6 +18,8 @@ type Method = {
   gold_reviewed: boolean;
   briefs: number;
   briefs_reviewed: boolean;
+  agent_cases?: number;
+  agent_cases_reviewed?: boolean;
 };
 
 const evals = evalsData as unknown as { rows: Row[]; method?: Method };
@@ -64,6 +67,7 @@ export default function EvalsPage() {
   const m = evals.method;
   const enrichRows = rows.filter((r) => r.enrich);
   const intentRows = rows.filter((r) => r.intent);
+  const agentRows = rows.filter((r) => r.agent);
 
   return (
     <main className="mx-auto max-w-5xl space-y-10 px-4 py-10">
@@ -106,6 +110,26 @@ export default function EvalsPage() {
         )}
       </section>
 
+      <section className="space-y-3">
+        <h2 className="font-medium text-ink">Agent turns</h2>
+        {agentRows.length ? (
+          <Table
+            head={["Config", "Model", "Action", "Model action (pre-guard)", "Slots & chips", "Answer honesty", "p50 latency"]}
+            rows={agentRows.map((r) => [
+              r.name,
+              r.model,
+              pc(r.agent!.action_accuracy_pct),
+              pc(r.agent!.model_action_accuracy_pct),
+              pc(r.agent!.slot_accuracy_pct),
+              pc(r.agent!.answer_honesty_pct),
+              ms(r.agent!.p50_latency_ms),
+            ])}
+          />
+        ) : (
+          <p className="text-muted">No runs yet.</p>
+        )}
+      </section>
+
       {m && (
         <ul className="space-y-1 text-muted">
           <li>
@@ -118,6 +142,11 @@ export default function EvalsPage() {
           <li>
             Intent: {m.briefs} runner briefs with gold JSON{m.briefs_reviewed ? " (human-reviewed)" : " (review pending)"}; accuracy over 11 fields.
           </li>
+          {m.agent_cases != null && (
+            <li>
+              Agent: {m.agent_cases} scripted turns{m.agent_cases_reviewed ? " (human-reviewed)" : " (review pending)"}; answers must come from hotel data or say &ldquo;I don&rsquo;t know&rdquo;.
+            </li>
+          )}
         </ul>
       )}
     </main>

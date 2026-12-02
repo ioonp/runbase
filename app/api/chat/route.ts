@@ -35,7 +35,8 @@ export async function POST(req: Request) {
     const t0 = Date.now();
     const out = await agentTurn(messages, state, focusHotelId);
     console.log(`[chat] ${Date.now() - t0} ms action=${out.action} results=${out.results.length}`);
-    return NextResponse.json(out);
+    const { debug: _debug, ...publicOut } = out;
+    return NextResponse.json(publicOut);
   } catch (e) {
     console.error("[chat] failed", e);
     return NextResponse.json({ error: "chat failed" }, { status: 502 });

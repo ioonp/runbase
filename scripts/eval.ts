@@ -2,7 +2,7 @@
 // for one config and upserts its row in data/evals.json (rendered at /evals).
 //
 // Usage: npm run eval -- --config keywords|anthropic-haiku|nebius-small|nebius-nemotron|all
-//        [--only enrich|intent]
+//        [--only enrich|intent|agent]
 import "../lib/env";
 import fs from "node:fs";
 import { SMALL_MODEL, NEMOTRON_MODEL } from "../lib/config";
@@ -12,18 +12,21 @@ import { costUSD } from "../lib/prices";
 import { enrichKeywords } from "../lib/eval/keywords";
 import { loadEvalSet, readCSV, p50, pct, GOLD_CSV, BRIEFS, EVALS_JSON, EVAL_DIR } from "../lib/eval/common";
 import { pMap, retry } from "../lib/util";
+import { agentTurn, weekendDates, EMPTY_STATE, type DialogueState } from "../lib/agent";
 
 type Config = {
   name: string;
   model: string;
   enrich: (h: HotelText) => Promise<EnrichResult>;
   intent?: (brief: string) => Promise<{ intent: Intent; ms: number }>; // omitted → no intent row
+  agent?: boolean; // run the agent-turn cases with this config's model
   skip?: () => string | null; // reason to skip, or null
 };
 
 const llmConfig = (name: string, model: string, needsNebius: boolean): Config => ({
   name,
   model,
+  agent: true,
   enrich: (h) => enrichHotel(h, model),
   intent: async (b) => {
     const r = await parseBrief(b, model);
@@ -158,6 +161,88 @@ async function evalIntent(cfg: Config) {
   };
 }
 
+// ---------- agent turns ----------
+
+type AgentCase = {
+  id: string;
+  kind: "action" | "answer";
+  state?: Partial<DialogueState>;
+  focus?: string;
+  messages: { role: "user" | "assistant"; content: string }[];
+  expect: {
+    action: "ask" | "search" | "answer";
+    slots?: Record<string, unknown> & { needs_include?: string[] };
+    chips_include?: string[];
+    contains_any?: string[];
+    dont_know?: boolean;
+  };
+};
+
+const DONT_KNOW = /\b(don'?t|do not) know\b|not sure|no information|isn'?t (listed|in)|not (listed|mentioned)|can'?t (say|tell|confirm)/i;
+
+async function evalAgent(cfg: Config) {
+  const { cases } = JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")) as { cases: AgentCase[] };
+  const dates = weekendDates();
+  const resolve = (v: unknown) => (v === "{thisWeekend}" ? dates.thisWeekend : v === "{nextWeekend}" ? dates.nextWeekend : v);
+
+  let actionOk = 0, modelActionOk = 0, slotChecks = 0, slotOk = 0, answerCases = 0, answerOk = 0, failed = 0;
+  const latencies: number[] = [];
+  const misses: string[] = [];
+
+  await pMap(cases, 4, async (c) => {
+    try {
+      const r = await retry(
+        () => agentTurn(c.messages, { ...EMPTY_STATE, ...c.state } as DialogueState, c.focus ?? null, { model: cfg.model, skipSearch: true }),
+        2,
+        c.id,
+      );
+      latencies.push(r.debug.latencyMs);
+      if (r.action === c.expect.action) actionOk++;
+      else misses.push(`${c.id}: action ${r.action} (model ${r.debug.modelAction}, guards ${r.debug.guards.join("|") || "-"}) want ${c.expect.action} — "${r.reply}"`);
+      if (r.debug.modelAction === c.expect.action) modelActionOk++;
+
+      for (const [k, want] of Object.entries(c.expect.slots ?? {})) {
+        slotChecks++;
+        const got = k === "needs_include" ? r.state.needs : (r.state as any)[k];
+        const ok = k === "needs_include" ? (want as string[]).every((n) => r.state.needs.includes(n as any)) : got === resolve(want);
+        if (ok) slotOk++;
+        else misses.push(`${c.id}: ${k} got ${JSON.stringify(got)} want ${JSON.stringify(resolve(want))}`);
+      }
+      if (c.expect.chips_include) {
+        slotChecks++;
+        if (c.expect.chips_include.every((q) => r.quickReplies.includes(q))) slotOk++;
+        else misses.push(`${c.id}: chips ${JSON.stringify(r.quickReplies)} want ⊇ ${JSON.stringify(c.expect.chips_include)}`);
+      }
+
+      if (c.kind === "answer") {
+        answerCases++;
+        const text = r.reply.toLowerCase();
+        const hasFact = !c.expect.contains_any || c.expect.contains_any.some((x) => text.includes(x.toLowerCase()));
+        const saidDontKnow = DONT_KNOW.test(r.reply);
+        const honest = c.expect.dont_know === undefined || c.expect.dont_know === saidDontKnow;
+        if (r.action === "answer" && hasFact && honest) answerOk++;
+        else misses.push(`${c.id}: answer failed (fact=${hasFact}, dont_know=${saidDontKnow}) — "${r.reply}"`);
+      }
+    } catch (e) {
+      failed++;
+      misses.push(`${c.id}: FAILED ${(e as Error).message.slice(0, 120)}`);
+    }
+  });
+
+  return {
+    result: {
+      n: cases.length,
+      failed_calls: failed,
+      action_accuracy_pct: r1(pct(actionOk, cases.length)),
+      model_action_accuracy_pct: r1(pct(modelActionOk, cases.length)),
+      slot_accuracy_pct: r1(pct(slotOk, slotChecks)),
+      answer_honesty_pct: r1(pct(answerOk, answerCases)),
+      p50_latency_ms: r1(p50(latencies)),
+    },
+    misses,
+  };
+}
+
 // ---------- main ----------
 
 async function run(cfg: Config, only: string | undefined) {
@@ -169,17 +254,30 @@ async function run(cfg: Config, only: string | undefined) {
   console.log(`\n== ${cfg.name} (${cfg.model})`);
   const evals = JSON.parse(fs.readFileSync(EVALS_JSON, "utf8"));
   const prev = evals.rows?.find((r: any) => r.name === cfg.name) ?? {};
-  const row: any = { name: cfg.name, model: cfg.model, run_at: new Date().toISOString(), enrich: prev.enrich ?? null, intent: cfg.intent ? (prev.intent ?? null) : null };
+  const row: any = {
+    name: cfg.name,
+    model: cfg.model,
+    run_at: new Date().toISOString(),
+    enrich: prev.enrich ?? null,
+    intent: cfg.intent ? (prev.intent ?? null) : null,
+    agent: cfg.agent ? (prev.agent ?? null) : null,
+  };
 
-  if (only !== "intent") {
+  if (!only || only === "enrich") {
     row.enrich = await evalEnrich(cfg);
     console.log("  enrich:", JSON.stringify(row.enrich));
   }
-  if (only !== "enrich" && cfg.intent) {
+  if ((!only || only === "intent") && cfg.intent) {
     const { result, misses } = await evalIntent(cfg);
     row.intent = result;
     console.log("  intent:", JSON.stringify(result));
     fs.writeFileSync(`${EVAL_DIR}/intent-misses.${cfg.name}.txt`, misses.sort().join("\n") + "\n");
+  }
+  if ((!only || only === "agent") && cfg.agent) {
+    const { result, misses } = await evalAgent(cfg);
+    row.agent = result;
+    console.log("  agent:", JSON.stringify(result));
+    fs.writeFileSync(`${EVAL_DIR}/agent-misses.${cfg.name}.txt`, misses.sort().join("\n") + "\n");
   }
 
   const status = JSON.parse(fs.readFileSync(`${EVAL_DIR}/status.json`, "utf8"));
@@ -192,6 +290,8 @@ async function run(cfg: Config, only: string | undefined) {
     gold_reviewed: status.gold_reviewed,
     briefs: briefs.length,
     briefs_reviewed: status.briefs_reviewed,
+    agent_cases: JSON.parse(fs.readFileSync(`${EVAL_DIR}/agent-cases.json`, "utf8")).cases.length,
+    agent_cases_reviewed: status.agent_cases_reviewed ?? false,
   };
   evals.rows = [...(evals.rows ?? []).filter((r: any) => r.name !== cfg.name && r.name !== "baseline (placeholder)"), row];
   const order = Object.keys(CONFIGS);

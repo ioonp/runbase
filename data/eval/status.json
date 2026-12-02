@@ -1,5 +1,6 @@
 {
   "gold_labeller": "claude-sonnet-5-5 (draft)",
   "gold_reviewed": false,
-  "briefs_reviewed": false
+  "briefs_reviewed": false,
+  "agent_cases_reviewed": false
 }

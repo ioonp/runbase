@@ -1,0 +1,157 @@
+{
+  "_note": "DRAFT agent eval cases — review before trusting. Each case: starting state, conversation ending in a user turn, expected outcome of that turn. Placeholders {thisWeekend}/{nextWeekend} resolve to the agent's own date rules at run time. Answer facts come from data/hotels.json and the Haiku profiles (pool/breakfast 'unknown' → the agent must say it doesn't know). Searches are skipped (no LiteAPI) — only the decision is scored.",
+  "cases": [
+    {
+      "id": "act-01-spain", "kind": "action",
+      "messages": [{ "role": "user", "content": "I want a trip in Spain on the coast with beautiful places for running plus some trail runs" }],
+      "expect": { "action": "ask", "slots": { "area": null, "needs_include": ["scenic_run", "trail_loop"] }, "chips_include": ["Cascais & Guincho coast", "Lisbon city"] }
+    },
+    {
+      "id": "act-02-barcelona", "kind": "action",
+      "messages": [{ "role": "user", "content": "Barcelona marathon weekend, 3 nights, near the start" }],
+      "expect": { "action": "ask", "slots": { "area": null }, "chips_include": ["Cascais & Guincho coast", "Lisbon city"] }
+    },
+    {
+      "id": "act-03-porto", "kind": "action",
+      "messages": [{ "role": "user", "content": "Heading to Porto next weekend for some river runs" }],
+      "expect": { "action": "ask", "slots": { "area": null } }
+    },
+    {
+      "id": "act-04-hello", "kind": "action",
+      "messages": [{ "role": "user", "content": "hello" }],
+      "expect": { "action": "ask", "slots": { "area": null } }
+    },
+    {
+      "id": "act-05-lisbon-no-dates", "kind": "action",
+      "messages": [{ "role": "user", "content": "Lisbon please, I like running along the river" }],
+      "expect": { "action": "ask", "slots": { "area": "lisbon-city", "checkin": null }, "chips_include": ["This weekend · 2 nights", "Next weekend · 3 nights", "Pick dates"] }
+    },
+    {
+      "id": "act-06-sintra-trails", "kind": "action",
+      "messages": [{ "role": "user", "content": "I want to run the Sintra trails and stay by the sea" }],
+      "expect": { "action": "ask", "slots": { "area": "cascais-coast", "needs_include": ["trail_loop"] } }
+    },
+    {
+      "id": "act-07-full-brief", "kind": "action",
+      "messages": [{ "role": "user", "content": "Lisbon city, 3 nights from 2026-12-18, quiet room please" }],
+      "expect": { "action": "search", "slots": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 3, "needs_include": ["quiet"] } }
+    },
+    {
+      "id": "act-08-cascais-next-weekend", "kind": "action",
+      "messages": [{ "role": "user", "content": "Cascais next weekend, 3 nights, I need a pool" }],
+      "expect": { "action": "search", "slots": { "area": "cascais-coast", "checkin": "{nextWeekend}", "nights": 3, "needs_include": ["sauna_or_pool"] } }
+    },
+    {
+      "id": "act-09-adults-budget", "kind": "action",
+      "messages": [{ "role": "user", "content": "Lisbon city break for 2 adults, 2 nights starting 2026-12-19, max 150 a night" }],
+      "expect": { "action": "search", "slots": { "area": "lisbon-city", "checkin": "2026-12-19", "nights": 2, "adults": 2, "budget": 150 } }
+    },
+    {
+      "id": "act-10-german", "kind": "action",
+      "messages": [{ "role": "user", "content": "Ich möchte nach Cascais, 4 Nächte ab 2026-12-20, ruhiges Zimmer" }],
+      "expect": { "action": "search", "slots": { "area": "cascais-coast", "checkin": "2026-12-20", "nights": 4, "needs_include": ["quiet"] } }
+    },
+    {
+      "id": "act-11-followup-gym", "kind": "action",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "needs": ["flat_loop"], "shownHotelIds": ["lp656ced94", "lp74dd5", "lp1caf4"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon, 2 nights from 2026-12-18, flat runs" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "add a gym" }
+      ],
+      "expect": { "action": "search", "slots": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "needs_include": ["flat_loop", "gym_treadmill"] } }
+    },
+    {
+      "id": "act-12-followup-cascais", "kind": "action",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "needs": ["scenic_run"], "shownHotelIds": ["lp656ced94", "lp74dd5", "lp1caf4"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon, 2 nights from 2026-12-18, scenic runs" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "what about Cascais instead?" }
+      ],
+      "expect": { "action": "search", "slots": { "area": "cascais-coast", "checkin": "2026-12-18", "nights": 2, "needs_include": ["scenic_run"] } }
+    },
+    {
+      "id": "ans-01-city", "kind": "answer",
+      "state": { "area": "cascais-coast", "checkin": "2026-12-11", "nights": 3, "shownHotelIds": ["lp2a41e", "lp3074d"] },
+      "messages": [
+        { "role": "user", "content": "Cascais next weekend 3 nights" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "in which city is this one based?" }
+      ],
+      "expect": { "action": "answer", "contains_any": ["Cascais"] }
+    },
+    {
+      "id": "ans-02-pool-unknown", "kind": "answer",
+      "state": { "area": "cascais-coast", "checkin": "2026-12-11", "nights": 3, "shownHotelIds": ["lp2a41e", "lp3074d"] },
+      "messages": [
+        { "role": "user", "content": "Cascais next weekend 3 nights" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "does it have a pool?" }
+      ],
+      "expect": { "action": "answer", "dont_know": true }
+    },
+    {
+      "id": "ans-03-pool-yes-focus", "kind": "answer",
+      "state": { "area": "cascais-coast", "checkin": "2026-12-11", "nights": 3, "shownHotelIds": ["lp2a41e", "lp3074d"] },
+      "focus": "lp3074d",
+      "messages": [
+        { "role": "user", "content": "Cascais next weekend 3 nights" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "does this one have a pool?" }
+      ],
+      "expect": { "action": "answer", "contains_any": ["yes", "pool"], "dont_know": false }
+    },
+    {
+      "id": "ans-04-city-focus", "kind": "answer",
+      "state": { "area": "cascais-coast", "checkin": "2026-12-11", "nights": 3, "shownHotelIds": ["lp3074d", "lp31d8a"] },
+      "focus": "lp31d8a",
+      "messages": [
+        { "role": "user", "content": "Cascais next weekend 3 nights" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "which town is this one in?" }
+      ],
+      "expect": { "action": "answer", "contains_any": ["Estoril"] }
+    },
+    {
+      "id": "ans-05-address", "kind": "answer",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "shownHotelIds": ["lp656ced94", "lp74dd5"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon 2 nights from 2026-12-18" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "what's the address of the first one?" }
+      ],
+      "expect": { "action": "answer", "contains_any": ["Duque de Ávila", "Duque de Avila", "1050-082"] }
+    },
+    {
+      "id": "ans-06-stars", "kind": "answer",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "shownHotelIds": ["lp656ced94", "lp74dd5"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon 2 nights from 2026-12-18" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "how many stars does the first one have?" }
+      ],
+      "expect": { "action": "answer", "contains_any": ["4", "four"] }
+    },
+    {
+      "id": "ans-07-breakfast-unknown", "kind": "answer",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "shownHotelIds": ["lp74dd5", "lp1caf4"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon 2 nights from 2026-12-18" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "is breakfast served before 7 there?" }
+      ],
+      "expect": { "action": "answer", "dont_know": true }
+    },
+    {
+      "id": "ans-08-parking-not-in-data", "kind": "answer",
+      "state": { "area": "lisbon-city", "checkin": "2026-12-18", "nights": 2, "shownHotelIds": ["lp74dd5", "lp1caf4"] },
+      "messages": [
+        { "role": "user", "content": "Lisbon 2 nights from 2026-12-18" },
+        { "role": "assistant", "content": "Here are stays that fit your runs." },
+        { "role": "user", "content": "does the first one have free parking?" }
+      ],
+      "expect": { "action": "answer", "dont_know": true }
+    }
+  ]
+}
