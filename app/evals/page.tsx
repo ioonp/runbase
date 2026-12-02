@@ -1,5 +1,6 @@
 import Link from "next/link";
 import evalsData from "@/data/evals.json";
+import ModelChoices, { type EvalRow } from "./ModelChoices";
 
 export const metadata = { title: "mova evals" };
 
@@ -7,7 +8,7 @@ type Num = number | null | undefined;
 type Row = {
   name: string;
   model: string;
-  enrich: { f1_macro: Num; verified_quotes_pct: Num; valid_json_pct: Num; p50_latency_ms: Num; cost_per_1000_hotels_usd: Num } | null;
+  enrich: { f1_macro: Num; f1_attributes?: string[]; verified_quotes_pct: Num; valid_json_pct: Num; p50_latency_ms: Num; cost_per_1000_hotels_usd: Num } | null;
   intent: { field_accuracy_pct: Num; valid_json_pct: Num; p50_latency_ms: Num } | null;
   agent?: { action_accuracy_pct: Num; model_action_accuracy_pct: Num; slot_accuracy_pct: Num; answer_honesty_pct: Num; hard_case_pass_pct?: Num; hard_n?: number; p50_latency_ms: Num } | null;
 };
@@ -79,6 +80,8 @@ export default function EvalsPage() {
         <span className="text-muted">evals</span>
       </h1>
 
+      <ModelChoices rows={rows as unknown as EvalRow[]} />
+
       <section className="space-y-3">
         <h2 className="font-medium text-ink">Hotel enrichment</h2>
         {enrichRows.length ? (
@@ -135,7 +138,9 @@ export default function EvalsPage() {
       {m && (
         <ul className="space-y-1 text-muted">
           <li>
-            Enrichment gold set: {m.gold_labels} labels on {m.gold_hotels} Lisbon/Cascais hotels; macro F1 over 8 attributes, positive class = yes.
+            Enrichment gold set: {m.gold_labels} labels on {m.gold_hotels} Lisbon/Cascais hotels; macro F1 over the{" "}
+            {enrichRows.find((r) => r.enrich?.f1_attributes)?.enrich?.f1_attributes?.length ?? 7} attributes with at least one &ldquo;yes&rdquo; in
+            gold, positive class = yes.
           </li>
           <li>
             Gold labels drafted by {m.gold_labeller}, a different model from those evaluated
@@ -147,9 +152,10 @@ export default function EvalsPage() {
           {m.agent_cases != null && (
             <li>
               Agent: {m.agent_cases} scripted turns{m.agent_hard_cases ? `, ${m.agent_hard_cases} adversarial` : ""}
-              {m.agent_cases_reviewed ? " (human-reviewed)" : " (review pending)"}; answers must come from hotel data or say &ldquo;I don&rsquo;t know&rdquo;. Single runs vary by a case or two.
+              {m.agent_cases_reviewed ? " (human-reviewed)" : " (review pending)"}; answers must come from hotel data or say &ldquo;I don&rsquo;t know&rdquo;.
             </li>
           )}
+          <li>Small test sets: gaps of 1–3 points are within run-to-run noise. Only large gaps (e.g. Qwen vs Nemotron) are solid.</li>
         </ul>
       )}
     </main>
