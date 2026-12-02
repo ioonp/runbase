@@ -3,7 +3,7 @@
     {
       "name": "keywords",
       "model": "keywords (no LLM)",
-      "run_at": "2026-12-02T11:29:14.897Z",
+      "run_at": "2026-12-02T11:39:33.674Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -31,28 +31,28 @@
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T11:29:19.524Z",
+      "run_at": "2026-12-02T11:39:33.682Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
-        "f1_macro": 0.832,
+        "f1_macro": 0.847,
         "f1_by_attribute": {
-          "early_breakfast": 0.364,
+          "early_breakfast": 0.6,
           "laundry": 0.906,
           "sauna_or_pool": 1,
           "gym_treadmill": 1,
-          "quiet": 0.851,
+          "quiet": 0.826,
           "good_for_running_mentions": null,
-          "near_promenade_or_park": 0.72,
+          "near_promenade_or_park": 0.615,
           "partner_friendly": 0.983
         },
         "accuracy_3class_pct": 87.1,
-        "verified_quotes_pct": 99.3,
+        "verified_quotes_pct": 98.5,
         "valid_json_pct": 100,
-        "p50_latency_ms": 1966,
+        "p50_latency_ms": 1618.5,
         "tokens_in": 82030,
-        "tokens_out": 16109,
-        "cost_per_1000_hotels_usd": 0.54
+        "tokens_out": 15682,
+        "cost_per_1000_hotels_usd": 0.53
       },
       "intent": {
         "n": 20,
@@ -62,16 +62,16 @@
           "nights": 100,
           "adults": 100,
           "weekly_km": 100,
-          "run_length_km": 90,
+          "run_length_km": 85,
           "surface_pref": 80,
           "needs_track": 100,
           "race_start": 100,
           "must_haves": 95,
-          "budget_per_night": 90,
+          "budget_per_night": 95,
           "need_checks": 75
         },
         "valid_json_pct": 100,
-        "p50_latency_ms": 1104
+        "p50_latency_ms": 1041.5
       }
     }
   ],
