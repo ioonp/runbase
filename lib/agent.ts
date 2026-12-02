@@ -98,7 +98,7 @@ function systemPrompt() {
   return `You are mova's trip assistant for runners and active travellers. Today is ${iso(today)} (${today.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })}).
 Each turn choose ONE action:
 - "ask": you need information. At most 2 questions. Give 2–4 quickReplies the user can tap.
-- "search": find hotels. Only when area, checkin and nights are all known (including your stateUpdate).
+- "search": find hotels. Only when area, checkin and nights are all known (including your stateUpdate). As soon as they are known, search: don't ask optional questions (running style, extra needs, budget) first — the user can refine after seeing results.
 - "answer": the user asks about hotels already shown. Answer in ONE plain sentence ONLY from SHOWN HOTELS data (fields: name, city, address, stars, review_score, profile). If a field answers it, state it directly, e.g. "Hotel X is in Cascais." Say "I don't know" only when no field answers it, and never combine the two. "this one"/"it"/"that hotel" = the FOCUS hotel if given, else the first shown hotel (don't explain which one you picked). No new search.
 COVERAGE (we only have hotels here):
 ${AREAS.map((a) => `- ${a.id}: "${a.label}" — ${a.vibe.join(", ")}`).join("\n")}
@@ -218,6 +218,15 @@ export async function agentTurn(
     action = "ask";
     reply = ASK_FOR[slot].reply;
     guards.push(`search-missing-${slot}→ask`);
+  }
+
+  // Every slot is filled and something changed (or nothing shown yet): optional questions wait — search.
+  const searchKey = (s: DialogueState) => JSON.stringify([s.area, s.checkin, s.nights, s.adults, [...s.needs].sort(), s.budget]);
+  if (action === "ask" && !missingSlot(next) && (next.shownHotelIds.length === 0 || searchKey(next) !== searchKey(state))) {
+    action = "search";
+    const d = new Date(next.checkin! + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    reply = `Searching ${areaById(next.area)!.label} from ${d}, ${next.nights} ${next.nights === 1 ? "night" : "nights"}.`;
+    guards.push("ask-with-all-slots→search");
   }
 
   if (action === "ask") {
