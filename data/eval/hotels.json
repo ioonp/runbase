@@ -1,0 +1,212 @@
+[
+  {
+    "id": "lp65551b60",
+    "name": "Moxy Lisboa Oriente",
+    "stars": 3,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6556f962",
+    "name": "Blue Liberdade Hotel",
+    "stars": 3,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6a185",
+    "name": "Hotel Ibis Lisboa Parque das Nações",
+    "stars": 3,
+    "region": "Lisbon",
+    "with_reviews": false
+  },
+  {
+    "id": "lp36b7f",
+    "name": "EPIC SANA Marquês Hotel",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp655759cb",
+    "name": "Wine & Books Lisboa Hotel",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6558eae2",
+    "name": "LUSTER Hotel",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp655aa1fc",
+    "name": "Altis Belem Hotel & Spa, a Member of Design Hotels",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6660b",
+    "name": "MYRIAD by SANA Hotels",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": false
+  },
+  {
+    "id": "lpaf35b",
+    "name": "Corpo Santo Lisbon Historical Hotel",
+    "stars": 5,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp2a41e",
+    "name": "Hotel Fortaleza do Guincho Relais & Châteaux",
+    "stars": 5,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp3074d",
+    "name": "The Albatroz Hotel",
+    "stars": 5,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp31d8a",
+    "name": "Palácio Estoril Hotel, Golf & Wellness",
+    "stars": 5,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp398e2",
+    "name": "Hotel Cascais Miragem Health & Spa",
+    "stars": 5,
+    "region": "Cascais",
+    "with_reviews": false
+  },
+  {
+    "id": "lp3e677",
+    "name": "Grande Real Villa Itália Hotel & Spa - A Leading Hotel of the World",
+    "stars": 5,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp3577f",
+    "name": "Vila Bicuda Resort",
+    "stars": 4,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp38396",
+    "name": "EVOLUTION Cascais-Estoril Hotel",
+    "stars": 4,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp4acd1",
+    "name": "Pergola Boutique Hotel",
+    "stars": 4,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp60a63",
+    "name": "Casa Vela Boutique House & SPA",
+    "stars": 4,
+    "region": "Cascais",
+    "with_reviews": false
+  },
+  {
+    "id": "lp656cedc1",
+    "name": "BCascais Boutique House by APT IIN Cascais Center",
+    "stars": 4,
+    "region": "Cascais",
+    "with_reviews": true
+  },
+  {
+    "id": "lp1caf4",
+    "name": "NH Lisboa Campo Grande",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp655712e9",
+    "name": "Residentas Arco do Bandeira",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp65571baa",
+    "name": "54 São Paulo - Exclusive Apartment Hotel",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6557cb96",
+    "name": "Alvalade Palace",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": false
+  },
+  {
+    "id": "lp656ced94",
+    "name": "Hotel Principe Avila",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp657952d2",
+    "name": "Look Living, Lisbon Design Apartments",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp657b3fbd",
+    "name": "Metropolitan Living Lisbon - Laranjeiras",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp660df",
+    "name": "Lisboa Carmo Hotel",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6a139",
+    "name": "Hotel Santa Justa",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": false
+  },
+  {
+    "id": "lp6c8b5",
+    "name": "Portugal Boutique Hotel",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  },
+  {
+    "id": "lp6d949",
+    "name": "Meliá Lisboa Aeroporto",
+    "stars": 4,
+    "region": "Lisbon",
+    "with_reviews": true
+  }
+]

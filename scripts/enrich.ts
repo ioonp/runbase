@@ -42,7 +42,8 @@ async function main() {
   const avgMs = sum((r) => r.ms) / Math.max(1, ok.length);
   console.log(`\nsaved ${outFile} (${profiles.length} profiles, ${failedCalls} calls failed, ${ok.filter((r) => !r.validJson).length} invalid JSON, avg ${Math.round(avgMs)} ms)`);
   console.log(`quotes: ${quotesGiven} given, ${quotesFailed} failed substring check (${((100 * quotesFailed) / Math.max(1, quotesGiven)).toFixed(1)}%)`);
-  console.log(`tokens: in=${tokIn} out=${tokOut} → est. cost $${costUSD(m, tokIn, tokOut).toFixed(4)} (${m})`);
+  const cost = costUSD(m, tokIn, tokOut);
+  console.log(`tokens: in=${tokIn} out=${tokOut} → est. cost ${cost == null ? "unknown (price TODO in lib/prices.ts)" : "$" + cost.toFixed(4)} (${m})`);
   for (const k of ATTRS) {
     const c = { yes: 0, no: 0, unknown: 0 };
     profiles.forEach((p) => c[p[k].value]++);

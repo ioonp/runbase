@@ -1,8 +1,10 @@
 // The only place that talks to an LLM provider. Everything else calls complete().
 import Anthropic from "@anthropic-ai/sdk";
 import OpenAI from "openai";
-import { llmProvider, modelFor, providerForModel, PRICES, type Job, type Provider } from "./config";
+import { llmProvider, modelFor, providerForModel, type Job, type Provider } from "./config";
+export { costUSD } from "./prices";
 
+export type Effort = "low" | "medium" | "high";
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
 export type Completion = {
@@ -35,7 +37,7 @@ export function parseJSON<T = unknown>(text: string): T {
   return JSON.parse(extractJSON(text)) as T;
 }
 
-async function callAnthropic(model: string, messages: ChatMessage[], json: boolean) {
+async function callAnthropic(model: string, messages: ChatMessage[], json: boolean, effort: Effort) {
   anthropic ??= new Anthropic();
   const system = [...messages.filter((m) => m.role === "system").map((m) => m.content), ...(json ? [JSON_ONLY] : [])].join("\n\n");
   const res = await anthropic.messages.create({
@@ -45,14 +47,14 @@ async function callAnthropic(model: string, messages: ChatMessage[], json: boole
     messages: messages
       .filter((m) => m.role !== "system")
       .map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
-    output_config: { effort: "low" },
+    output_config: { effort },
   });
   if (res.stop_reason === "refusal") throw new Error(`refusal: ${res.stop_details?.category ?? "unknown"}`);
   const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   return { text, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
 }
 
-async function callNebius(model: string, messages: ChatMessage[], json: boolean) {
+async function callNebius(model: string, messages: ChatMessage[], json: boolean, effort: Effort) {
   nebius ??= new OpenAI({ baseURL: NEBIUS_BASE_URL, apiKey: process.env.NEBIUS_API_KEY });
   const msgs = json ? [{ role: "system" as const, content: JSON_ONLY }, ...messages] : messages;
   const base = {
@@ -60,7 +62,7 @@ async function callNebius(model: string, messages: ChatMessage[], json: boolean)
     messages: msgs,
     temperature: 0,
     max_tokens: 4000,
-    ...(model.includes("gpt-oss") ? { reasoning_effort: "low" as const } : {}),
+    ...(model.includes("gpt-oss") ? { reasoning_effort: effort } : {}),
   };
   let res;
   try {
@@ -82,7 +84,13 @@ async function callNebius(model: string, messages: ChatMessage[], json: boolean)
  * (fences stripped; one retry on parse failure, then InvalidJSONError).
  * `model` overrides the configured model (provider inferred from it) — used by evals.
  */
-export async function complete(opts: { job: Job; messages: ChatMessage[]; json: boolean; model?: string }): Promise<Completion> {
+export async function complete(opts: {
+  job: Job;
+  messages: ChatMessage[];
+  json: boolean;
+  model?: string;
+  effort?: Effort; // default "low" (latency); gold labelling uses "high"
+}): Promise<Completion> {
   const provider = opts.model ? providerForModel(opts.model) : llmProvider();
   const model = opts.model ?? modelFor(opts.job, provider);
   const call = provider === "anthropic" ? callAnthropic : callNebius;
@@ -90,7 +98,7 @@ export async function complete(opts: { job: Job; messages: ChatMessage[]; json: 
   const t0 = Date.now();
   let inputTokens = 0, outputTokens = 0, text = "";
   for (let attempt = 1; attempt <= (opts.json ? 2 : 1); attempt++) {
-    const r = await call(model, opts.messages, opts.json);
+    const r = await call(model, opts.messages, opts.json, opts.effort ?? "low");
     inputTokens += r.inputTokens;
     outputTokens += r.outputTokens;
     text = r.text;
@@ -120,8 +128,3 @@ export async function listNebiusModels(): Promise<string[]> {
   const res = await nebius.models.list();
   return res.data.map((m) => m.id).sort();
 }
-
-export const costUSD = (model: string, inputTokens: number, outputTokens: number) => {
-  const p = PRICES[model] ?? { in: 0, out: 0 };
-  return (inputTokens * p.in + outputTokens * p.out) / 1e6;
-};

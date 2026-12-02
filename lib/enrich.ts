@@ -14,7 +14,7 @@ export const ATTRS = [
 ] as const;
 export type AttrKey = (typeof ATTRS)[number];
 
-const HINTS: Record<AttrKey, string> = {
+export const HINTS: Record<AttrKey, string> = {
   early_breakfast: "breakfast served early (around 7:00 or earlier) or an early breakfast / to-go option",
   laundry: "laundry service, washing machine, or self-service laundry",
   sauna_or_pool: "sauna, steam room, spa, or swimming pool",

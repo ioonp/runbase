@@ -9,7 +9,9 @@
     "lint": "eslint",
     "smoke": "tsx scripts/smoke.ts",
     "prep": "tsx scripts/prep.ts",
-    "enrich": "tsx scripts/enrich.ts"
+    "enrich": "tsx scripts/enrich.ts",
+    "eval:gold": "tsx scripts/eval-gold.ts",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

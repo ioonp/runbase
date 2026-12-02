@@ -26,9 +26,3 @@ export const profilesFileFor = (provider: Provider, model: string) =>
 
 /** The profiles file the app reads: env PROFILES_FILE, else the Anthropic stopgap cache. */
 export const profilesFile = () => process.env.PROFILES_FILE || profilesFileFor("anthropic", ANTHROPIC_MODEL);
-
-// USD per 1M tokens (input, output) — cost estimates only. Nebius prices are unverified guesses.
-export const PRICES: Record<string, { in: number; out: number }> = {
-  "openai/gpt-oss-20b": { in: 0.05, out: 0.2 },
-  "claude-haiku-5-5": { in: 0.1, out: 0.5 },
-};

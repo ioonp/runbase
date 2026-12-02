@@ -1,13 +1,86 @@
 {
-  "_note": "Placeholder row so /evals renders. Replace with real eval results.",
   "rows": [
     {
-      "name": "baseline (placeholder)",
-      "f1": null,
-      "verified_quotes_pct": null,
-      "valid_json_pct": null,
-      "p50_latency_ms": null,
-      "cost_per_1000_hotels_usd": null
+      "name": "keywords",
+      "model": "keywords (no LLM)",
+      "run_at": "2026-12-02T11:29:14.897Z",
+      "enrich": {
+        "n": 30,
+        "failed_calls": 0,
+        "f1_macro": 0.688,
+        "f1_by_attribute": {
+          "early_breakfast": 0,
+          "laundry": 0.906,
+          "sauna_or_pool": 1,
+          "gym_treadmill": 1,
+          "quiet": 0.84,
+          "good_for_running_mentions": 0,
+          "near_promenade_or_park": 0.778,
+          "partner_friendly": 0.982
+        },
+        "accuracy_3class_pct": 87.1,
+        "verified_quotes_pct": 100,
+        "valid_json_pct": null,
+        "p50_latency_ms": 0.1,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_per_1000_hotels_usd": 0
+      },
+      "intent": null
+    },
+    {
+      "name": "anthropic-haiku",
+      "model": "claude-haiku-5-5",
+      "run_at": "2026-12-02T11:29:19.524Z",
+      "enrich": {
+        "n": 30,
+        "failed_calls": 0,
+        "f1_macro": 0.832,
+        "f1_by_attribute": {
+          "early_breakfast": 0.364,
+          "laundry": 0.906,
+          "sauna_or_pool": 1,
+          "gym_treadmill": 1,
+          "quiet": 0.851,
+          "good_for_running_mentions": null,
+          "near_promenade_or_park": 0.72,
+          "partner_friendly": 0.983
+        },
+        "accuracy_3class_pct": 87.1,
+        "verified_quotes_pct": 99.3,
+        "valid_json_pct": 100,
+        "p50_latency_ms": 1966,
+        "tokens_in": 82030,
+        "tokens_out": 16109,
+        "cost_per_1000_hotels_usd": 0.54
+      },
+      "intent": {
+        "n": 20,
+        "field_accuracy_pct": 93.2,
+        "accuracy_by_field_pct": {
+          "area": 95,
+          "nights": 100,
+          "adults": 100,
+          "weekly_km": 100,
+          "run_length_km": 90,
+          "surface_pref": 80,
+          "needs_track": 100,
+          "race_start": 100,
+          "must_haves": 95,
+          "budget_per_night": 90,
+          "need_checks": 75
+        },
+        "valid_json_pct": 100,
+        "p50_latency_ms": 1104
+      }
     }
-  ]
+  ],
+  "method": {
+    "gold_hotels": 30,
+    "gold_labels": 240,
+    "gold_labeller": "claude-sonnet-5-5 (draft)",
+    "gold_reviewed": false,
+    "briefs": 20,
+    "briefs_reviewed": false
+  }
 }

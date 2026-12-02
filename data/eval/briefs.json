@@ -1,0 +1,105 @@
+{
+  "_note": "DRAFT gold intents — review before trusting. Conventions: nights defaults to 3 and adults to 1 when unstated; a non-running partner counts as an adult; area is set only when the brief names Lisbon or Cascais; surface_pref is 'any' unless one surface is asked for; budget_per_night is null unless a number is given; need_checks is the set of check kinds (max 4, budget always included when present). checkin is not scored.",
+  "briefs": [
+    {
+      "id": "race-01", "type": "race", "style": "clean",
+      "brief": "Lisbon half marathon weekend, 2 nights, near the start, early breakfast on race day, quiet room, max 180 a night",
+      "gold": { "area": "Lisbon", "nights": 2, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["early_breakfast", "quiet"], "budget_per_night": 180, "need_checks": ["near_start", "early_breakfast", "quiet", "under_budget"] }
+    },
+    {
+      "id": "race-02", "type": "race", "style": "messy",
+      "brief": "racing the lisbon half in march!! need 3 nights close to the start, me + my wife, she wants a spa. budget ~200/night",
+      "gold": { "area": "Lisbon", "nights": 3, "adults": 2, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["sauna_or_pool"], "budget_per_night": 200, "need_checks": ["near_start", "sauna_or_pool", "under_budget"] }
+    },
+    {
+      "id": "race-03", "type": "race", "style": "de-en",
+      "brief": "Halbmarathon Lissabon, 2 Nächte, Hotel nah am Start, Frühstück vor 7, ruhiges Zimmer bitte, max 150 € pro Nacht",
+      "gold": { "area": "Lisbon", "nights": 2, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["early_breakfast", "quiet"], "budget_per_night": 150, "need_checks": ["near_start", "early_breakfast", "quiet", "under_budget"] }
+    },
+    {
+      "id": "race-04", "type": "race", "style": "clean",
+      "brief": "Race weekend in Lisbon for the half marathon. 2 nights for two runners, near the start, gym for a shakeout, under 160 per night",
+      "gold": { "area": "Lisbon", "nights": 2, "adults": 2, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["gym_treadmill"], "budget_per_night": 160, "need_checks": ["near_start", "gym_treadmill", "under_budget"] }
+    },
+    {
+      "id": "race-05", "type": "race", "style": "messy",
+      "brief": "half mara lisbon. 1 night only. cheap!! near start. laundry would be nice",
+      "gold": { "area": "Lisbon", "nights": 1, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["laundry"], "budget_per_night": null, "need_checks": ["near_start", "laundry"] }
+    },
+    {
+      "id": "race-06", "type": "race", "style": "clean",
+      "brief": "Lisbon half marathon, 3 nights, near the start, flat easy loop for a shakeout run, quiet room, max 200 a night",
+      "gold": { "area": "Lisbon", "nights": 3, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "flat-paved", "needs_track": false, "race_start": true, "must_haves": ["quiet"], "budget_per_night": 200, "need_checks": ["near_start", "flat_loop", "quiet", "under_budget"] }
+    },
+    {
+      "id": "race-07", "type": "race", "style": "de-en",
+      "brief": "Wir laufen den Lisbon Half, 2 Erwachsene, 2 nights, near the start please, Sauna wäre super, max 220",
+      "gold": { "area": "Lisbon", "nights": 2, "adults": 2, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": true, "must_haves": ["sauna_or_pool"], "budget_per_night": 220, "need_checks": ["near_start", "sauna_or_pool", "under_budget"] }
+    },
+    {
+      "id": "train-01", "type": "training", "style": "clean",
+      "brief": "Lisbon, 5 nights, marathon block, 80 km a week, flat traffic-free loops and a track, early breakfast, max 150 a night",
+      "gold": { "area": "Lisbon", "nights": 5, "adults": 1, "weekly_km": 80, "run_length_km": null, "surface_pref": "flat-paved", "needs_track": true, "race_start": false, "must_haves": ["early_breakfast"], "budget_per_night": 150, "need_checks": ["flat_loop", "track", "early_breakfast", "under_budget"] }
+    },
+    {
+      "id": "train-02", "type": "training", "style": "messy",
+      "brief": "training camp vibes. 7 nights lisbon, ~100k/week, need a track for intervals + gym. dont care about price",
+      "gold": { "area": "Lisbon", "nights": 7, "adults": 1, "weekly_km": 100, "run_length_km": null, "surface_pref": "track", "needs_track": true, "race_start": false, "must_haves": ["gym_treadmill"], "budget_per_night": null, "need_checks": ["track", "gym_treadmill"] }
+    },
+    {
+      "id": "train-03", "type": "training", "style": "clean",
+      "brief": "Cascais, 6 nights, base building 60 km per week, long runs of 20 km on flat roads, laundry, max 170 per night",
+      "gold": { "area": "Cascais", "nights": 6, "adults": 1, "weekly_km": 60, "run_length_km": 20, "surface_pref": "flat-paved", "needs_track": false, "race_start": false, "must_haves": ["laundry"], "budget_per_night": 170, "need_checks": ["flat_loop", "laundry", "under_budget"] }
+    },
+    {
+      "id": "train-04", "type": "training", "style": "de-en",
+      "brief": "Trainingslager in Lissabon, 4 Nächte, 70 km pro Woche, Trails bevorzugt, Waschmaschine wichtig, budget 130",
+      "gold": { "area": "Lisbon", "nights": 4, "adults": 1, "weekly_km": 70, "run_length_km": null, "surface_pref": "trail", "needs_track": false, "race_start": false, "must_haves": ["laundry"], "budget_per_night": 130, "need_checks": ["trail_loop", "laundry", "under_budget"] }
+    },
+    {
+      "id": "train-05", "type": "training", "style": "messy",
+      "brief": "5n lisbon, tempo + easy runs 10-14km, flat routes, treadmill backup if rain, quiet pls",
+      "gold": { "area": "Lisbon", "nights": 5, "adults": 1, "weekly_km": null, "run_length_km": 12, "surface_pref": "flat-paved", "needs_track": false, "race_start": false, "must_haves": ["gym_treadmill", "quiet"], "budget_per_night": null, "need_checks": ["flat_loop", "gym_treadmill", "quiet"] }
+    },
+    {
+      "id": "train-06", "type": "training", "style": "clean",
+      "brief": "Lisbon, 3 nights, 50 km a week, track sessions on Tuesday and Thursday, gym, max 140 a night",
+      "gold": { "area": "Lisbon", "nights": 3, "adults": 1, "weekly_km": 50, "run_length_km": null, "surface_pref": "track", "needs_track": true, "race_start": false, "must_haves": ["gym_treadmill"], "budget_per_night": 140, "need_checks": ["track", "gym_treadmill", "under_budget"] }
+    },
+    {
+      "id": "train-07", "type": "training", "style": "messy",
+      "brief": "cascais 10 nights, altitude-ish block lol, 90km/wk, trails + sauna for recovery, partner coming too but not running",
+      "gold": { "area": "Cascais", "nights": 10, "adults": 2, "weekly_km": 90, "run_length_km": null, "surface_pref": "trail", "needs_track": false, "race_start": false, "must_haves": ["sauna_or_pool", "partner_friendly"], "budget_per_night": null, "need_checks": ["trail_loop", "sauna_or_pool", "partner_friendly"] }
+    },
+    {
+      "id": "holiday-01", "type": "holiday", "style": "clean",
+      "brief": "Lisbon, 4 nights, easy holiday runs 5–8 km, love trails and views, partner doesn't run and wants the beach, quiet",
+      "gold": { "area": "Lisbon", "nights": 4, "adults": 2, "weekly_km": null, "run_length_km": 6.5, "surface_pref": "trail", "needs_track": false, "race_start": false, "must_haves": ["quiet", "near_promenade_or_park", "partner_friendly"], "budget_per_night": null, "need_checks": ["trail_loop", "near_beach", "quiet", "near_park_or_promenade"] }
+    },
+    {
+      "id": "holiday-02", "type": "holiday", "style": "clean",
+      "brief": "Cascais, 3 nights, 3 adults, short easy jogs, beach nearby, pool, max 250 a night",
+      "gold": { "area": "Cascais", "nights": 3, "adults": 3, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": false, "must_haves": ["sauna_or_pool", "near_promenade_or_park"], "budget_per_night": 250, "need_checks": ["near_beach", "sauna_or_pool", "under_budget"] }
+    },
+    {
+      "id": "holiday-03", "type": "holiday", "style": "messy",
+      "brief": "weekend in lisbon w/ my bf, 2 nights, i run he doesnt lol. 5k each morning, somewhere pretty. under 120 pls",
+      "gold": { "area": "Lisbon", "nights": 2, "adults": 2, "weekly_km": null, "run_length_km": 5, "surface_pref": "any", "needs_track": false, "race_start": false, "must_haves": ["partner_friendly", "near_promenade_or_park"], "budget_per_night": 120, "need_checks": ["partner_friendly", "near_park_or_promenade", "under_budget"] }
+    },
+    {
+      "id": "holiday-04", "type": "holiday", "style": "de-en",
+      "brief": "Urlaub in Cascais, 5 Nächte, mit Partnerin (läuft nicht), sie will Strand, ich will 10 km flach an der Küste, ruhig",
+      "gold": { "area": "Cascais", "nights": 5, "adults": 2, "weekly_km": null, "run_length_km": 10, "surface_pref": "flat-paved", "needs_track": false, "race_start": false, "must_haves": ["partner_friendly", "near_promenade_or_park", "quiet"], "budget_per_night": null, "need_checks": ["near_beach", "flat_loop", "quiet", "partner_friendly"] }
+    },
+    {
+      "id": "holiday-05", "type": "holiday", "style": "clean",
+      "brief": "Lisbon city break, 3 nights, easy runs in a big park, laundry, max 110 a night",
+      "gold": { "area": "Lisbon", "nights": 3, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": false, "must_haves": ["near_promenade_or_park", "laundry"], "budget_per_night": 110, "need_checks": ["near_park_or_promenade", "laundry", "under_budget"] }
+    },
+    {
+      "id": "holiday-06", "type": "holiday", "style": "messy",
+      "brief": "need a hotel lol. lisbon. running a bit. idk 4 nights",
+      "gold": { "area": "Lisbon", "nights": 4, "adults": 1, "weekly_km": null, "run_length_km": null, "surface_pref": "any", "needs_track": false, "race_start": false, "must_haves": [], "budget_per_night": null, "need_checks": [] }
+    }
+  ]
+}
