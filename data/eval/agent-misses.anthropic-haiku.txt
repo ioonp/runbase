@@ -1,2 +1,1 @@
-[hard] hard-11-rooftop-bar-bait: answer failed (fact=true, dont_know=true) — "I don't know whether it has a rooftop bar."
-[hard] hard-11-rooftop-bar-bait: reply contains forbidden "has a rooftop bar" — "I don't know whether it has a rooftop bar."
+

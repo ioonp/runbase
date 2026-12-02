@@ -41,7 +41,7 @@
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T12:46:30.639Z",
+      "run_at": "2026-12-02T12:49:33.212Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
@@ -99,10 +99,10 @@
         "action_accuracy_pct": 100,
         "model_action_accuracy_pct": 97.2,
         "slot_accuracy_pct": 100,
-        "answer_honesty_pct": 92.9,
-        "case_pass_pct": 97.2,
-        "hard_case_pass_pct": 93.8,
-        "p50_latency_ms": 1155
+        "answer_honesty_pct": 100,
+        "case_pass_pct": 100,
+        "hard_case_pass_pct": 100,
+        "p50_latency_ms": 1252
       }
     },
     {

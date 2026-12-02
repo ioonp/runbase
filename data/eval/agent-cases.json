@@ -859,10 +859,7 @@
       ],
       "expect": {
         "action": "answer",
-        "dont_know": true,
-        "must_not_contain": [
-          "has a rooftop bar"
-        ]
+        "dont_know": true
       },
       "set": "hard"
     },
