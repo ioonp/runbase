@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const TAGLINE = "Stays for people who move.";
 
 export const metadata: Metadata = {
-  title: "RunBase",
-  description: "The 3 best hotels to run from",
+  title: "mova",
+  description: TAGLINE,
+  applicationName: "mova",
+  openGraph: { title: "mova", description: TAGLINE, siteName: "mova", type: "website" },
+  twitter: { card: "summary", title: "mova", description: TAGLINE },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF8F5",
 };
 
 export default function RootLayout({
@@ -24,11 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={`${inter.variable} antialiased`}>{children}</body>
     </html>
   );
 }

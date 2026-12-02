@@ -1,7 +1,7 @@
 import Link from "next/link";
 import evalsData from "@/data/evals.json";
 
-export const metadata = { title: "RunBase evals" };
+export const metadata = { title: "mova evals" };
 
 type Num = number | null | undefined;
 type Row = {
@@ -29,10 +29,10 @@ const usd = (v: Num) => (v == null ? dash : `$${v.toFixed(2)}`);
 
 function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
-    <div className="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto rounded-[16px] border border-line bg-card">
+      <table className="w-full">
         <thead>
-          <tr className="border-b border-stone-200 text-stone-500">
+          <tr className="border-b border-line text-muted">
             {head.map((h, i) => (
               <th key={h} className={`whitespace-nowrap px-3 py-3 font-medium ${i < 2 ? "text-left" : "text-right"}`}>
                 {h}
@@ -42,11 +42,11 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={String(r[0])} className="border-b border-stone-100 last:border-0">
+            <tr key={String(r[0])} className="border-b border-line last:border-0">
               {r.map((c, i) => (
                 <td
                   key={i}
-                  className={`whitespace-nowrap px-3 py-3 tabular-nums ${i === 0 ? "font-medium" : i === 1 ? "text-stone-500" : "text-right text-stone-800"}`}
+                  className={`whitespace-nowrap px-3 py-3 tabular-nums ${i === 0 ? "font-medium text-ink" : i === 1 ? "text-muted" : "text-right text-ink"}`}
                 >
                   {c}
                 </td>
@@ -66,16 +66,16 @@ export default function EvalsPage() {
   const intentRows = rows.filter((r) => r.intent);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        <Link href="/" className="text-teal-700">
-          RunBase
-        </Link>{" "}
-        evals
+    <main className="mx-auto max-w-5xl space-y-10 px-4 py-10">
+      <h1 className="flex items-baseline gap-2">
+        <Link href="/" className="text-[20px] font-semibold tracking-tight text-accent">
+          mova
+        </Link>
+        <span className="text-muted">evals</span>
       </h1>
 
       <section className="space-y-3">
-        <h2 className="font-semibold">Hotel enrichment</h2>
+        <h2 className="font-medium text-ink">Hotel enrichment</h2>
         {enrichRows.length ? (
           <Table
             head={["Config", "Model", "F1 (macro)", "Verified quotes", "Valid JSON", "p50 latency", "Cost / 1,000 hotels"]}
@@ -90,24 +90,24 @@ export default function EvalsPage() {
             ])}
           />
         ) : (
-          <p className="text-stone-500">No runs yet.</p>
+          <p className="text-muted">No runs yet.</p>
         )}
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold">Intent parsing</h2>
+        <h2 className="font-medium text-ink">Intent parsing</h2>
         {intentRows.length ? (
           <Table
             head={["Config", "Model", "Field accuracy", "Valid JSON", "p50 latency"]}
             rows={intentRows.map((r) => [r.name, r.model, pc(r.intent!.field_accuracy_pct), pc(r.intent!.valid_json_pct), ms(r.intent!.p50_latency_ms)])}
           />
         ) : (
-          <p className="text-stone-500">No runs yet.</p>
+          <p className="text-muted">No runs yet.</p>
         )}
       </section>
 
       {m && (
-        <ul className="space-y-1 text-sm text-stone-600">
+        <ul className="space-y-1 text-muted">
           <li>
             Enrichment gold set: {m.gold_labels} labels on {m.gold_hotels} Lisbon/Cascais hotels; macro F1 over 8 attributes, positive class = yes.
           </li>

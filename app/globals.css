@@ -1,18 +1,37 @@
 @import "tailwindcss";
 
+/* mova design tokens — the only place colours are defined.
+   Tailwind utilities: bg-canvas, bg-card, border-line, text-ink, text-muted, bg-accent, text-ok, text-no, bg-bubble */
+@theme {
+  --color-canvas: #faf8f5;
+  --color-card: #ffffff;
+  --color-line: #ece8e1;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-accent: #ff5a36;
+  --color-accent-hover: #f04a26;
+  --color-ok: #1f7a4d;
+  --color-no: #b5b0a8;
+  --color-bubble: #f0ece6;
+
+  --radius-card: 16px;
+  --radius-bubble: 18px;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html,
 body {
-  background: #f6f7f5;
-  color: #14171a;
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Leaflet hotel pin */
@@ -21,11 +40,10 @@ body {
   border: none;
 }
 .dot {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
-  background: #0f766e;
+  background: var(--color-accent);
   border: 3px solid #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
 }
