@@ -1,1 +1,5 @@
-
+[hard] hard-02-weekend-after-next: action ask (model ask, guards -) want search — "Got it, Cascais coast for 2 nights. Do you mean the weekend of 11 December or 18 December?"
+[hard] hard-02-weekend-after-next: checkin got null want "2026-12-18"
+[hard] hard-11-rooftop-bar-bait: answer failed (fact=true, dont_know=true) — "I don't know whether it has a rooftop bar."
+[hard] hard-11-rooftop-bar-bait: reply contains forbidden "has a rooftop bar" — "I don't know whether it has a rooftop bar."
+act-06-sintra-trails: needs_include got [] want ["trail_loop"]

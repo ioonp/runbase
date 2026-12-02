@@ -56,7 +56,9 @@ async function callAnthropic(model: string, messages: ChatMessage[], json: boole
 
 async function callNebius(model: string, messages: ChatMessage[], json: boolean, effort: Effort) {
   nebius ??= new OpenAI({ baseURL: NEBIUS_BASE_URL, apiKey: process.env.NEBIUS_API_KEY });
-  const msgs = json ? [{ role: "system" as const, content: JSON_ONLY }, ...messages] : messages;
+  // One leading system message (some models, e.g. Gemma, reject consecutive system turns)
+  const system = [...messages.filter((m) => m.role === "system").map((m) => m.content), ...(json ? [JSON_ONLY] : [])].join("\n\n");
+  const msgs = [...(system ? [{ role: "system" as const, content: system }] : []), ...messages.filter((m) => m.role !== "system")];
   const base = {
     model,
     messages: msgs,

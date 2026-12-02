@@ -3,11 +3,11 @@
     {
       "name": "keywords",
       "model": "keywords (no LLM)",
-      "run_at": "2026-12-02T11:39:33.674Z",
+      "run_at": "2026-12-02T12:27:01.231Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
-        "f1_macro": 0.688,
+        "f1_macro": 0.787,
         "f1_by_attribute": {
           "early_breakfast": 0,
           "laundry": 0.906,
@@ -24,66 +24,219 @@
         "p50_latency_ms": 0.1,
         "tokens_in": 0,
         "tokens_out": 0,
-        "cost_per_1000_hotels_usd": 0
+        "cost_per_1000_hotels_usd": 0,
+        "f1_attributes": [
+          "early_breakfast",
+          "gym_treadmill",
+          "quiet",
+          "partner_friendly",
+          "laundry",
+          "sauna_or_pool",
+          "near_promenade_or_park"
+        ]
       },
-      "intent": null
+      "intent": null,
+      "agent": null
     },
     {
       "name": "anthropic-haiku",
       "model": "claude-haiku-5-5",
-      "run_at": "2026-12-02T12:21:13.149Z",
+      "run_at": "2026-12-02T12:27:01.239Z",
       "enrich": {
         "n": 30,
         "failed_calls": 0,
-        "f1_macro": 0.847,
+        "f1_macro": 0.83,
         "f1_by_attribute": {
-          "early_breakfast": 0.6,
+          "early_breakfast": 0.4,
           "laundry": 0.906,
           "sauna_or_pool": 1,
           "gym_treadmill": 1,
-          "quiet": 0.826,
+          "quiet": 0.8,
           "good_for_running_mentions": null,
-          "near_promenade_or_park": 0.615,
+          "near_promenade_or_park": 0.72,
           "partner_friendly": 0.983
         },
         "accuracy_3class_pct": 87.1,
-        "verified_quotes_pct": 98.5,
+        "verified_quotes_pct": 99.3,
         "valid_json_pct": 100,
-        "p50_latency_ms": 1618.5,
+        "p50_latency_ms": 1670,
         "tokens_in": 82030,
-        "tokens_out": 15682,
-        "cost_per_1000_hotels_usd": 0.53
+        "tokens_out": 15176,
+        "cost_per_1000_hotels_usd": 0.53,
+        "f1_attributes": [
+          "early_breakfast",
+          "gym_treadmill",
+          "quiet",
+          "partner_friendly",
+          "laundry",
+          "sauna_or_pool",
+          "near_promenade_or_park"
+        ]
       },
       "intent": {
         "n": 20,
-        "field_accuracy_pct": 93.2,
+        "field_accuracy_pct": 94.1,
         "accuracy_by_field_pct": {
           "area": 95,
           "nights": 100,
           "adults": 100,
           "weekly_km": 100,
-          "run_length_km": 85,
-          "surface_pref": 80,
+          "run_length_km": 90,
+          "surface_pref": 85,
           "needs_track": 100,
           "race_start": 100,
-          "must_haves": 95,
+          "must_haves": 90,
           "budget_per_night": 95,
-          "need_checks": 75
+          "need_checks": 80
         },
         "valid_json_pct": 100,
-        "p50_latency_ms": 1041.5
+        "p50_latency_ms": 1044.5
       },
       "agent": {
         "n": 36,
         "hard_n": 16,
         "failed_calls": 0,
-        "action_accuracy_pct": 100,
-        "model_action_accuracy_pct": 91.7,
-        "slot_accuracy_pct": 100,
+        "action_accuracy_pct": 97.2,
+        "model_action_accuracy_pct": 88.9,
+        "slot_accuracy_pct": 96.7,
+        "answer_honesty_pct": 92.9,
+        "case_pass_pct": 91.7,
+        "hard_case_pass_pct": 87.5,
+        "p50_latency_ms": 979.5
+      }
+    },
+    {
+      "name": "nebius-small",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "run_at": "2026-12-02T12:27:33.740Z",
+      "enrich": {
+        "n": 30,
+        "failed_calls": 0,
+        "f1_macro": 0.682,
+        "f1_by_attribute": {
+          "early_breakfast": 0.444,
+          "laundry": 0.833,
+          "sauna_or_pool": 0.828,
+          "gym_treadmill": 0.727,
+          "quiet": 0.429,
+          "good_for_running_mentions": 0,
+          "near_promenade_or_park": 0.692,
+          "partner_friendly": 0.824
+        },
+        "accuracy_3class_pct": 73.8,
+        "verified_quotes_pct": 75.8,
+        "valid_json_pct": 100,
+        "p50_latency_ms": 4852.5,
+        "tokens_in": 50332,
+        "tokens_out": 7557,
+        "cost_per_1000_hotels_usd": null,
+        "f1_attributes": [
+          "early_breakfast",
+          "gym_treadmill",
+          "quiet",
+          "partner_friendly",
+          "laundry",
+          "sauna_or_pool",
+          "near_promenade_or_park"
+        ]
+      },
+      "intent": {
+        "n": 20,
+        "field_accuracy_pct": 84.5,
+        "accuracy_by_field_pct": {
+          "area": 95,
+          "nights": 100,
+          "adults": 95,
+          "weekly_km": 85,
+          "run_length_km": 75,
+          "surface_pref": 75,
+          "needs_track": 100,
+          "race_start": 100,
+          "must_haves": 75,
+          "budget_per_night": 80,
+          "need_checks": 50
+        },
+        "valid_json_pct": 100,
+        "p50_latency_ms": 3183
+      },
+      "agent": {
+        "n": 36,
+        "hard_n": 16,
+        "failed_calls": 0,
+        "action_accuracy_pct": 86.1,
+        "model_action_accuracy_pct": 72.2,
+        "slot_accuracy_pct": 77,
+        "answer_honesty_pct": 78.6,
+        "case_pass_pct": 69.4,
+        "hard_case_pass_pct": 62.5,
+        "p50_latency_ms": 1336
+      }
+    },
+    {
+      "name": "nebius-nemotron",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "run_at": "2026-12-02T12:28:48.073Z",
+      "enrich": {
+        "n": 30,
+        "failed_calls": 0,
+        "f1_macro": 0.87,
+        "f1_by_attribute": {
+          "early_breakfast": 0.5,
+          "laundry": 0.906,
+          "sauna_or_pool": 1,
+          "gym_treadmill": 0.963,
+          "quiet": 0.917,
+          "good_for_running_mentions": 0,
+          "near_promenade_or_park": 0.824,
+          "partner_friendly": 0.982
+        },
+        "accuracy_3class_pct": 89.6,
+        "verified_quotes_pct": 99.3,
+        "valid_json_pct": 100,
+        "p50_latency_ms": 8778,
+        "tokens_in": 51550,
+        "tokens_out": 47295,
+        "cost_per_1000_hotels_usd": null,
+        "f1_attributes": [
+          "early_breakfast",
+          "gym_treadmill",
+          "quiet",
+          "partner_friendly",
+          "laundry",
+          "sauna_or_pool",
+          "near_promenade_or_park"
+        ]
+      },
+      "intent": {
+        "n": 20,
+        "field_accuracy_pct": 94.5,
+        "accuracy_by_field_pct": {
+          "area": 95,
+          "nights": 100,
+          "adults": 100,
+          "weekly_km": 100,
+          "run_length_km": 100,
+          "surface_pref": 85,
+          "needs_track": 100,
+          "race_start": 100,
+          "must_haves": 90,
+          "budget_per_night": 95,
+          "need_checks": 75
+        },
+        "valid_json_pct": 100,
+        "p50_latency_ms": 5884
+      },
+      "agent": {
+        "n": 36,
+        "hard_n": 16,
+        "failed_calls": 0,
+        "action_accuracy_pct": 97.2,
+        "model_action_accuracy_pct": 88.9,
+        "slot_accuracy_pct": 93.4,
         "answer_honesty_pct": 100,
-        "case_pass_pct": 100,
-        "hard_case_pass_pct": 100,
-        "p50_latency_ms": 1078
+        "case_pass_pct": 88.9,
+        "hard_case_pass_pct": 81.3,
+        "p50_latency_ms": 2179.5
       }
     }
   ],

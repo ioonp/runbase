@@ -1,0 +1,12 @@
+holiday-02.surface_pref: got "flat-paved" want "any"
+holiday-04.need_checks: got ["flat_loop","near_beach","quiet"] want ["near_beach","flat_loop","quiet","partner_friendly"]
+holiday-05.need_checks: got ["flat_loop","laundry","near_park_or_promenade","under_budget"] want ["near_park_or_promenade","laundry","under_budget"]
+holiday-05.surface_pref: got "flat-paved" want "any"
+holiday-06.need_checks: got ["near_park_or_promenade"] want []
+race-02.must_haves: got ["partner_friendly","sauna_or_pool"] want ["sauna_or_pool"]
+race-02.need_checks: got ["near_start","partner_friendly","sauna_or_pool","under_budget"] want ["near_start","sauna_or_pool","under_budget"]
+race-05.budget_per_night: got 80 want null
+race-05.need_checks: got ["near_start","under_budget"] want ["near_start","laundry"]
+race-07.area: got null want "Lisbon"
+train-01.must_haves: got ["early_breakfast","near_promenade_or_park"] want ["early_breakfast"]
+train-02.surface_pref: got "any" want "track"

@@ -93,7 +93,10 @@ async function evalEnrich(cfg: Config) {
     }
     perAttr[k] = 2 * tp + fp + fn ? (2 * tp) / (2 * tp + fp + fn) : null; // undefined when no yes in gold or prediction
   }
-  const defined = Object.values(perAttr).filter((x): x is number => x != null);
+  // Macro over a fixed set — attributes with at least one "yes" in gold — so every config is
+  // averaged over the same attributes (F1 is always defined for them).
+  const goldPositive = ATTRS.filter((k) => [...goldMap.entries()].some(([key, v]) => key.endsWith(`|${k}`) && v === "yes"));
+  const defined = goldPositive.map((k) => perAttr[k] ?? 0);
   const given = ok.reduce((s, r) => s + r.quotesGiven, 0);
   const bad = ok.reduce((s, r) => s + r.quotesFailed, 0);
   const tokIn = ok.reduce((s, r) => s + r.tokIn, 0), tokOut = ok.reduce((s, r) => s + r.tokOut, 0);
@@ -103,6 +106,7 @@ async function evalEnrich(cfg: Config) {
     n: items.length,
     failed_calls: failed,
     f1_macro: defined.length ? Math.round((defined.reduce((s, x) => s + x, 0) / defined.length) * 1000) / 1000 : null,
+    f1_attributes: goldPositive,
     f1_by_attribute: Object.fromEntries(Object.entries(perAttr).map(([k, v]) => [k, v == null ? null : Math.round(v * 1000) / 1000])),
     accuracy_3class_pct: r1(pct(agree, total)),
     verified_quotes_pct: r1(pct(given - bad, given)),
