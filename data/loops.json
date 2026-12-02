@@ -1,0 +1,17 @@
+{
+  "_note": "curated demo data — hand-picked well-known running spots in Lisbon/Cascais; coordinates are approximate midpoints, km and surface are estimates. Verify before relying on them.",
+  "loops": [
+    { "id": "cais-sodre-riverfront", "name": "Cais do Sodré – Ribeira das Naus riverfront", "lat": 38.7065, "lng": -9.1410, "km": 4, "surface": "flat-paved", "traffic_free": true },
+    { "id": "belem-riverside", "name": "Belém riverside path (Padrão – Torre de Belém)", "lat": 38.6930, "lng": -9.2100, "km": 7, "surface": "flat-paved", "traffic_free": true },
+    { "id": "parque-nacoes", "name": "Parque das Nações riverside promenade", "lat": 38.7680, "lng": -9.0935, "km": 5, "surface": "flat-paved", "traffic_free": true },
+    { "id": "parque-tejo", "name": "Parque Tejo riverside trails", "lat": 38.7840, "lng": -9.0930, "km": 6, "surface": "trail", "traffic_free": true },
+    { "id": "monsanto", "name": "Parque Florestal de Monsanto trails", "lat": 38.7280, "lng": -9.1880, "km": 10, "surface": "trail", "traffic_free": true },
+    { "id": "eduardo-vii", "name": "Parque Eduardo VII loop", "lat": 38.7285, "lng": -9.1540, "km": 2, "surface": "flat-paved", "traffic_free": true },
+    { "id": "bela-vista", "name": "Parque da Bela Vista", "lat": 38.7530, "lng": -9.1160, "km": 3, "surface": "trail", "traffic_free": true },
+    { "id": "estadio-universitario", "name": "Estádio Universitário de Lisboa athletics track", "lat": 38.7560, "lng": -9.1620, "km": 0.4, "surface": "track", "traffic_free": true },
+    { "id": "jamor", "name": "Jamor national sports centre (track + trails)", "lat": 38.7090, "lng": -9.2610, "km": 0.4, "surface": "track", "traffic_free": true },
+    { "id": "paredao-cascais-estoril", "name": "Cascais – Estoril seafront promenade (Paredão)", "lat": 38.7010, "lng": -9.4080, "km": 3.3, "surface": "flat-paved", "traffic_free": true },
+    { "id": "cascais-guincho", "name": "Cascais – Guincho coastal path", "lat": 38.6965, "lng": -9.4455, "km": 8.5, "surface": "flat-paved", "traffic_free": true },
+    { "id": "cresmina-dunes", "name": "Cresmina dunes boardwalk (Guincho)", "lat": 38.7270, "lng": -9.4740, "km": 2, "surface": "trail", "traffic_free": true }
+  ]
+}
