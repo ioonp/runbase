@@ -152,7 +152,7 @@ export function templateReply(intent: Intent, isFollowUp: boolean, hasResults: b
 const LOG_FILE = path.join(process.cwd(), "data", "logs", "intent.jsonl");
 
 /** Appends to data/logs/intent.jsonl; on read-only hosts (Vercel) the stdout line is the log. */
-function logIntentCall(entry: Record<string, unknown>) {
+export function logIntentCall(entry: Record<string, unknown>) {
   const line = JSON.stringify({ ts: new Date().toISOString(), ...entry });
   console.log(`[intent] ${line}`);
   try {

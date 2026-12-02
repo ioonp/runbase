@@ -1,17 +1,17 @@
 {
-  "_note": "curated demo data — hand-picked well-known running spots in Lisbon/Cascais; coordinates are approximate midpoints, km and surface are estimates. Verify before relying on them. 'beach' marks loops along a sandy beach.",
+  "_note": "curated demo data — hand-picked well-known running spots in Lisbon/Cascais; coordinates are approximate, km and surface are estimates. Verify before relying on them. 'lat/lng' is the trailhead or midpoint; 'path' (when present) is a rough polyline of a promenade/seafront route. 'scenic' marks riverside/seafront promenades; 'beach' marks routes along a sandy beach.",
   "loops": [
-    {"id": "cais-sodre-riverfront", "name": "Cais do Sodré – Ribeira das Naus riverfront", "lat": 38.7065, "lng": -9.141, "km": 4, "surface": "flat-paved", "traffic_free": true, "beach": false},
-    {"id": "belem-riverside", "name": "Belém riverside path (Padrão – Torre de Belém)", "lat": 38.693, "lng": -9.21, "km": 7, "surface": "flat-paved", "traffic_free": true, "beach": false},
-    {"id": "parque-nacoes", "name": "Parque das Nações riverside promenade", "lat": 38.768, "lng": -9.0935, "km": 5, "surface": "flat-paved", "traffic_free": true, "beach": false},
-    {"id": "parque-tejo", "name": "Parque Tejo riverside trails", "lat": 38.784, "lng": -9.093, "km": 6, "surface": "trail", "traffic_free": true, "beach": false},
-    {"id": "monsanto", "name": "Parque Florestal de Monsanto trails", "lat": 38.728, "lng": -9.188, "km": 10, "surface": "trail", "traffic_free": true, "beach": false},
-    {"id": "eduardo-vii", "name": "Parque Eduardo VII loop", "lat": 38.7285, "lng": -9.154, "km": 2, "surface": "flat-paved", "traffic_free": true, "beach": false},
-    {"id": "bela-vista", "name": "Parque da Bela Vista", "lat": 38.753, "lng": -9.116, "km": 3, "surface": "trail", "traffic_free": true, "beach": false},
-    {"id": "estadio-universitario", "name": "Estádio Universitário de Lisboa athletics track", "lat": 38.756, "lng": -9.162, "km": 0.4, "surface": "track", "traffic_free": true, "beach": false},
-    {"id": "jamor", "name": "Jamor national sports centre (track + trails)", "lat": 38.709, "lng": -9.261, "km": 0.4, "surface": "track", "traffic_free": true, "beach": false},
-    {"id": "paredao-cascais-estoril", "name": "Cascais – Estoril seafront promenade (Paredão)", "lat": 38.701, "lng": -9.408, "km": 3.3, "surface": "flat-paved", "traffic_free": true, "beach": true},
-    {"id": "cascais-guincho", "name": "Cascais – Guincho coastal path", "lat": 38.6965, "lng": -9.4455, "km": 8.5, "surface": "flat-paved", "traffic_free": true, "beach": true},
-    {"id": "cresmina-dunes", "name": "Cresmina dunes boardwalk (Guincho)", "lat": 38.727, "lng": -9.474, "km": 2, "surface": "trail", "traffic_free": true, "beach": true}
+    {"id": "cais-sodre-riverfront", "name": "Cais do Sodré – Ribeira das Naus riverfront", "lat": 38.7065, "lng": -9.141, "km": 4, "surface": "flat-paved", "traffic_free": true, "beach": false, "scenic": true, "path": [[38.7058, -9.1465], [38.7068, -9.142], [38.7072, -9.1365], [38.7085, -9.132]]},
+    {"id": "belem-riverside", "name": "Belém riverside path (Alcântara – Torre de Belém)", "lat": 38.693, "lng": -9.21, "km": 7, "surface": "flat-paved", "traffic_free": true, "beach": false, "scenic": true, "path": [[38.703, -9.178], [38.6975, -9.195], [38.6936, -9.2057], [38.6916, -9.216]]},
+    {"id": "parque-nacoes", "name": "Parque das Nações riverside promenade", "lat": 38.768, "lng": -9.0935, "km": 5, "surface": "flat-paved", "traffic_free": true, "beach": false, "scenic": true, "path": [[38.756, -9.096], [38.7635, -9.0938], [38.77, -9.092], [38.7745, -9.0925], [38.782, -9.091]]},
+    {"id": "parque-tejo", "name": "Parque Tejo riverside trails", "lat": 38.784, "lng": -9.093, "km": 6, "surface": "trail", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "monsanto", "name": "Parque Florestal de Monsanto trails", "lat": 38.728, "lng": -9.188, "km": 10, "surface": "trail", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "eduardo-vii", "name": "Parque Eduardo VII loop", "lat": 38.7285, "lng": -9.154, "km": 2, "surface": "flat-paved", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "bela-vista", "name": "Parque da Bela Vista", "lat": 38.753, "lng": -9.116, "km": 3, "surface": "trail", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "estadio-universitario", "name": "Estádio Universitário de Lisboa athletics track", "lat": 38.756, "lng": -9.162, "km": 0.4, "surface": "track", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "jamor", "name": "Jamor national sports centre (track + trails)", "lat": 38.709, "lng": -9.261, "km": 0.4, "surface": "track", "traffic_free": true, "beach": false, "scenic": false},
+    {"id": "paredao-cascais-estoril", "name": "Cascais – Estoril seafront promenade (Paredão)", "lat": 38.701, "lng": -9.408, "km": 3.3, "surface": "flat-paved", "traffic_free": true, "beach": true, "scenic": true, "path": [[38.6975, -9.4185], [38.7, -9.408], [38.703, -9.398], [38.704, -9.396], [38.7065, -9.379]]},
+    {"id": "cascais-guincho", "name": "Cascais – Guincho coastal path", "lat": 38.6965, "lng": -9.4455, "km": 8.5, "surface": "flat-paved", "traffic_free": true, "beach": true, "scenic": true, "path": [[38.6915, -9.422], [38.6915, -9.431], [38.696, -9.446], [38.708, -9.464], [38.729, -9.473]]},
+    {"id": "cresmina-dunes", "name": "Cresmina dunes boardwalk (Guincho)", "lat": 38.727, "lng": -9.474, "km": 2, "surface": "trail", "traffic_free": true, "beach": true, "scenic": true}
   ]
 }

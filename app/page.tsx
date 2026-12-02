@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ResultsCard from "./ResultsCard";
-import type { Intent } from "@/lib/intent";
+import type { DialogueState } from "@/lib/agent";
 import type { Stay } from "@/lib/types";
 
 const STARTERS = [
@@ -18,7 +18,7 @@ const STARTERS = [
 
 type Msg =
   | { role: "user"; content: string }
-  | { role: "assistant"; content: string; stays: Stay[]; intent: Intent | null; error?: boolean };
+  | { role: "assistant"; content: string; action: "ask" | "search" | "answer"; quickReplies: string[]; stays: Stay[]; error?: boolean };
 
 function useSpeech(onText: (text: string, final: boolean) => void) {
   const [ok, setOk] = useState(false);
@@ -113,6 +113,45 @@ const EarlyAccess = () => (
   </a>
 );
 
+function DatePicker({ onPick }: { onPick: (text: string) => void }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const [date, setDate] = useState("");
+  const [nights, setNights] = useState(2);
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (date) onPick(`Check in ${date} · ${nights} ${nights === 1 ? "night" : "nights"}`);
+      }}
+      className="flex flex-wrap items-center gap-2 rounded-[16px] border border-line bg-card p-3"
+    >
+      <input
+        type="date"
+        min={today}
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+        aria-label="Check-in date"
+        className="h-10 min-w-0 flex-1 rounded-full border border-line bg-card px-4 text-[16px] text-ink outline-none focus:border-muted/40"
+      />
+      <select
+        value={nights}
+        onChange={(e) => setNights(Number(e.target.value))}
+        aria-label="Nights"
+        className="h-10 rounded-full border border-line bg-card px-3 text-[16px] text-ink outline-none focus:border-muted/40"
+      >
+        {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
+          <option key={n} value={n}>
+            {n} {n === 1 ? "night" : "nights"}
+          </option>
+        ))}
+      </select>
+      <button type="submit" disabled={!date} className="h-10 rounded-full bg-accent px-5 font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-35">
+        Search
+      </button>
+    </form>
+  );
+}
+
 const Wordmark = ({ big }: { big?: boolean }) => (
   <span className={`font-semibold tracking-tight text-accent ${big ? "text-[44px] leading-none" : "text-[20px] leading-none"}`}>mova</span>
 );
@@ -121,11 +160,14 @@ export default function Home() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dstate, setDState] = useState<DialogueState | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [msgs, busy]);
+  }, [msgs, busy, picking]);
 
   async function send(text: string) {
     const content = text.trim();
@@ -134,21 +176,24 @@ export default function Home() {
     setMsgs(history);
     setDraft("");
     setBusy(true);
-    const previousIntent = [...msgs].reverse().find((m): m is Extract<Msg, { role: "assistant" }> => m.role === "assistant" && !m.error)?.intent ?? null;
+    setPicking(false);
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           messages: history.filter((m) => !(m.role === "assistant" && m.error)).map((m) => ({ role: m.role, content: m.content })),
-          previousIntent,
+          state: dstate,
+          focusHotelId: focus,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
-      setMsgs((m) => [...m, { role: "assistant", content: data.reply, stays: data.results ?? [], intent: data.intent ?? null }]);
+      setMsgs((m) => [...m, { role: "assistant", content: data.reply, action: data.action, quickReplies: data.quickReplies ?? [], stays: data.results ?? [] }]);
+      setDState(data.state ?? null);
+      if (data.action === "search") setFocus(null);
     } catch {
-      setMsgs((m) => [...m, { role: "assistant", content: "Something went wrong. Try again.", stays: [], intent: null, error: true }]);
+      setMsgs((m) => [...m, { role: "assistant", content: "Something went wrong. Try again.", action: "answer", quickReplies: [], stays: [], error: true }]);
     } finally {
       setBusy(false);
     }
@@ -189,7 +234,16 @@ export default function Home() {
     <main className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 bg-canvas/90 py-4 backdrop-blur">
         <div className="mx-auto max-w-[720px] px-4">
-          <button type="button" onClick={() => setMsgs([])} aria-label="New search">
+          <button
+            type="button"
+            onClick={() => {
+              setMsgs([]);
+              setDState(null);
+              setFocus(null);
+              setPicking(false);
+            }}
+            aria-label="New search"
+          >
             <Wordmark />
           </button>
         </div>
@@ -204,7 +258,23 @@ export default function Home() {
           ) : (
             <div key={i} className="space-y-3">
               <p className={m.error ? "text-muted" : "text-ink"}>{m.content}</p>
-              {m.stays.length > 0 && <ResultsCard stays={m.stays} />}
+              {m.action === "search" && m.stays.length > 0 && <ResultsCard stays={m.stays} onOpen={setFocus} />}
+              {i === msgs.length - 1 && !busy && m.quickReplies.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {m.quickReplies.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => (q === "Pick dates" ? setPicking((p) => !p) : send(q))}
+                      aria-pressed={q === "Pick dates" ? picking : undefined}
+                      className="rounded-full border border-line bg-card px-4 py-2 text-ink transition-colors hover:border-muted/40 aria-pressed:border-accent"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {i === msgs.length - 1 && !busy && picking && <DatePicker onPick={send} />}
             </div>
           ),
         )}
@@ -215,7 +285,7 @@ export default function Home() {
             ))}
           </div>
         )}
-        <div ref={endRef} />
+        <div ref={endRef} className="scroll-mb-36" />
       </div>
 
       <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-canvas from-70% to-canvas/0 pb-3 pt-6">

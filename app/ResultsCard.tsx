@@ -8,13 +8,14 @@ const StayMap = dynamic(() => import("./StayMap"), { ssr: false, loading: () => 
 
 const eur = (n: number) => `€${Math.round(n).toLocaleString("en-US")}`;
 
-export default function ResultsCard({ stays }: { stays: Stay[] }) {
+export default function ResultsCard({ stays, onOpen }: { stays: Stay[]; onOpen?: (id: string) => void }) {
   const [open, setOpen] = useState<string | null>(null);
   const [room, setRoom] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
   function toggle(id: string) {
     setOpen(open === id ? null : id);
+    if (open !== id) onOpen?.(id);
     setRoom(null);
     setDone(false);
   }

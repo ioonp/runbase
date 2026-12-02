@@ -7,7 +7,18 @@ import { profilesFile } from "./config";
 import type { Attr, AttrKey } from "./enrich";
 
 export type Hotel = (typeof hotelsData)[number];
-export type Loop = { id: string; name: string; lat: number; lng: number; km: number; surface: string; traffic_free: boolean; beach: boolean };
+export type Loop = {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  km: number;
+  surface: string;
+  traffic_free: boolean;
+  beach: boolean;
+  scenic: boolean;
+  path?: [number, number][];
+};
 export type Profile = { id: string; name: string } & Record<AttrKey, Attr>;
 
 export const hotels: Hotel[] = hotelsData;
